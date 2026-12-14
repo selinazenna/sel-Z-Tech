@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Joining video + narration</title>
+<style>html, body { margin: 0; background: #000; height: 100%; } video { width: 100%; height: 100%; object-fit: contain; }</style>
+</head>
+<body>
+<video id="v" muted playsinline></video>
+<script>
+/* Local helper for the demo video: plays the recorded picture and the recorded narration together
+   and records them into one MP4 (driven from PowerShell). */
+window.__mux = async (videoUrl, audioUrl, offsetMs, outName) => {
+  const v = document.getElementById("v");
+  v.src = URL.createObjectURL(await (await fetch(videoUrl)).blob());
+  v.muted = true;
+  await new Promise((r) => { v.oncanplay = r; });
+  const ac = new AudioContext(); await ac.resume();
+  const buf = await ac.decodeAudioData(await (await fetch(audioUrl)).arrayBuffer());
+  const dest = ac.createMediaStreamDestination();
+  const src = ac.createBufferSource(); src.buffer = buf; src.connect(dest);
+  const vs = v.captureStream(30);
+  await v.play(); v.pause(); v.currentTime = 0;
+  await new Promise((r) => setTimeout(r, 400));
+  const vt = vs.getVideoTracks()[0];
+  const mixed = new MediaStream([vt, dest.stream.getAudioTracks()[0]]);
+  const type = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(mixed, { mimeType: type, videoBitsPerSecond: 8000000, audioBitsPerSecond: 192000 });
+  const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  const started = new Promise((r) => { rec.onstart = r; });
+  rec.start(1000); await started;
+  const ended = new Promise((r) => { v.onended = r; });
+  await v.play();
+  src.start(ac.currentTime, Math.max(0, offsetMs / 1000));
+  await ended;
+  await new Promise((r) => setTimeout(r, 300));
+  const stopped = new Promise((r) => { rec.onstop = r; });
+  rec.stop(); await stopped;
+  const blob = new Blob(chunks, { type: "video/mp4" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = outName; document.body.append(a); a.click();
+  return { type, size: blob.size, audioSecs: buf.duration, videoSecs: v.duration };
+};
+</script>
+</body>
+</html>

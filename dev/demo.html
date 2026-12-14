@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sel-Z-Tech — guided video demo</title>
+<style>
+  :root { --navy: #01112d; --pink: #ff6aa8; --gold: #e3b45a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 500 16px/1.5 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  /* 1280×720 stage, scaled to fit the window */
+  #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; background: var(--navy); }
+  #frame { position: absolute; inset: 0; width: 1280px; height: 720px; border: 0; }
+  #shield { position: absolute; inset: 0; cursor: none; } /* your real mouse can't disturb the demo */
+  #cursor { position: absolute; left: 0; top: 0; width: 22px; height: 30px; pointer-events: none; z-index: 5; transition: opacity .2s; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+  #cursor.gone { opacity: 0; }
+  .ripple { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid var(--gold); pointer-events: none; z-index: 4; animation: rip .5s ease-out forwards; }
+  @keyframes rip { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+  #caption { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 1040px; padding: 12px 24px; border-radius: 16px;
+    background: rgba(1, 10, 30, .82); border: 1px solid rgba(242,169,187,.35); backdrop-filter: blur(6px); font-size: 25px; line-height: 1.35; text-align: center;
+    z-index: 6; opacity: 0; transition: opacity .25s; text-wrap: balance; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  #caption.on { opacity: 1; }
+  #chapter { position: absolute; left: 22px; top: 86px; z-index: 6; padding: 6px 14px; border-radius: 999px; background: linear-gradient(135deg, #f3c98b, #f2a9bb); color: #1b1030;
+    font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: 0; transform: translateY(-6px); transition: all .35s; }
+  #chapter.on { opacity: 1; transform: none; }
+  .card { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; text-align: center;
+    background: radial-gradient(circle at 50% 40%, #0b2a63, var(--navy) 70%); transition: opacity .6s; }
+  .card.hide { opacity: 0; pointer-events: none; }
+  #curtain { position: absolute; inset: 0; z-index: 7; background: var(--navy); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  #curtain.on { opacity: 1; }
+  .logo { width: 460px; max-width: 70%; height: auto; display: block; margin: 0 auto 22px; filter: drop-shadow(0 10px 30px rgba(227,180,90,.25)); animation: logo-in 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  .card.hide .logo { animation: none; }
+  @keyframes logo-in { from { opacity: 0; transform: scale(.85); } }
+  .brand { font-size: 92px; font-weight: 800; letter-spacing: .06em; margin: 0; background: linear-gradient(135deg, #f7d9a0, #e3b45a 40%, #f2a9bb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { font-size: 28px; opacity: .85; margin: 6px 0 0; }
+  .tag b { color: var(--pink); }
+  .small { font-size: 22px; opacity: .8; margin-top: 26px; }
+  /* start screen (outside the stage; not part of the recording) */
+  #start { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0,0,0,.88); }
+  #start .box { width: min(640px, 92vw); background: #0a1a3d; border: 1px solid rgba(242,169,187,.3); border-radius: 22px; padding: 30px 34px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #start h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  #start ol { padding-left: 22px; margin: 12px 0 18px; } #start li { margin: 6px 0; }
+  #start kbd { background: #1d2f5c; border: 1px solid #39528a; border-radius: 6px; padding: 1px 7px; font: 600 .9rem/1.4 inherit; }
+  #start label { display: block; font-size: .85rem; opacity: .8; margin: 10px 0 4px; }
+  #start select { width: 100%; padding: 10px; border-radius: 10px; background: #13264f; color: #fff; border: 1px solid #39528a; font: inherit; }
+  #start .row { display: flex; gap: 10px; margin-top: 20px; }
+  #start button { flex: 1; padding: 13px 18px; border: 0; border-radius: 999px; font: 800 1rem inherit; cursor: pointer; }
+  #go { background: linear-gradient(135deg, #f3c98b, #f2a9bb); color: #1b1030; }
+  #test { background: #1d2f5c; color: #fff; }
+  #rec { background: linear-gradient(135deg, #ff7a9c, #e0213f); color: #fff; }
+  #ready, #saved { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; background: rgba(0,0,0,.9); text-align: center; }
+  #ready button { padding: 22px 46px; border: 0; border-radius: 999px; font: 800 1.6rem system-ui, sans-serif; cursor: pointer; background: linear-gradient(135deg, #f3c98b, #f2a9bb); color: #1b1030; }
+  #ready p, #saved p { opacity: .8; margin-top: 16px; }
+  #saved h2 { font-size: 2rem; margin: 0; }
+  #note { font-size: .82rem; opacity: .7; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <iframe id="frame" title="Sel-Z-Tech website" src="about:blank"></iframe>
+  <div id="shield"></div>
+  <div id="chapter"></div>
+  <svg id="cursor" viewBox="0 0 16 22"><path d="M1 1v16.5l4.3-4.1 2.9 6.6 2.8-1.2-2.9-6.5H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  <div id="caption"></div>
+  <div id="curtain"></div>
+  <div class="card" id="title-card">
+    <div><img class="logo" src="/assets/img/logo.png" alt="Sel-Z-Tech"><p class="tag">Technology. <b>Creativity.</b> Possibilities.</p><p class="small">A quick tour of our website</p></div>
+  </div>
+  <div class="card hide" id="end-card">
+    <div><img class="logo" src="/assets/img/logo.png" alt="Sel-Z-Tech"><p class="tag">Let's build something <b>amazing</b> together.</p>
+      <p class="small">Get a quote on our Contact page &nbsp;·&nbsp; selztech5@gmail.com</p></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <h1>Sel-Z-Tech video demo</h1>
+    <p style="margin:0;opacity:.85">This page plays a narrated tour of the website and saves it as an <b>MP4</b> to your Downloads folder.</p>
+    <ol>
+      <li>Pick a voice and press <b>Test voice</b> to hear it.</li>
+      <li>Click <b>⏺ Record MP4</b>. In the box that opens choose <b>Entire screen</b>, switch on <b>Also share system audio</b> (so the voice is recorded), then click <b>Share</b>.</li>
+      <li>Click the big <b>Start</b> button. If a "sharing your screen" bar shows up, click <b>Hide</b> on it.</li>
+      <li>Don't touch the mouse. When the end card shows, the video downloads by itself.</li>
+    </ol>
+    <label for="voice">Voice</label>
+    <select id="voice"></select>
+    <div class="row"><button id="test" type="button">▶ Test voice</button><button id="rec" type="button">⏺ Record MP4</button></div>
+    <div class="row" style="margin-top:8px"><button id="go" type="button" style="background:#13264f;color:#cfd8ee;font-weight:600">Just play it (no recording)</button></div>
+    <p id="note">Nothing is submitted during the demo: the forms are only filled in to show how they work.</p>
+  </div>
+</div>
+
+<div id="ready"><div><button type="button">▶ Start</button><p>Recording starts when you click. Then hands off the mouse!</p></div></div>
+<div id="saved"><div><h2>✓ Video saved</h2><p><b id="saved-name"></b> is in your <b>Downloads</b> folder.</p></div></div>
+
+<script>
+/* ======================= setup ======================= */
+const qs = new URLSearchParams(location.search);
+const AD = qs.has("ad");                        // ?ad → the short advert instead of the full tour
+const FAST = qs.has("fast");                    // ?fast → no voice, quick timings (for checking the choreography)
+const FROM = parseInt(qs.get("from") || "0", 10); // ?from=N → start at scene N
+const sleep = (ms) => new Promise((r) => setTimeout(r, FAST ? Math.min(ms, 120) : ms));
+const $ = (s) => document.querySelector(s);
+const stage = $("#stage"), frame = $("#frame"), cursorEl = $("#cursor"), cap = $("#caption"), chap = $("#chapter");
+
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.transform = `translate(${(innerWidth - 1280 * s) / 2}px, ${(innerHeight - 720 * s) / 2}px) scale(${s})`;
+}
+fit(); addEventListener("resize", fit);
+
+/* ======================= voice ======================= */
+const PREFERRED = [/Ana Online/i, /Ava Online/i, /Jenny Online/i, /Aria Online/i, /Emma Online/i, /Michelle Online/i, /Natural/i, /Zira/i];
+let voices = [];
+function loadVoices() {
+  voices = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  const sel = $("#voice"), keep = sel.value;
+  const best = PREFERRED.map((re) => voices.find((v) => re.test(v.name))).find(Boolean) || voices[0];
+  sel.innerHTML = voices.map((v) => `<option value="${v.name}">${v.name}</option>`).join("") || "<option>(no voices found)</option>";
+  sel.value = keep && voices.some((v) => v.name === keep) ? keep : best ? best.name : "";
+}
+loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+const voice = () => voices.find((v) => v.name === $("#voice").value);
+
+// how the brand name should be *said*
+const spoken = (t) => t.replace(/Sel-Z-Tech/g, "Sell-Zee Tech").replace(/Sel-Z/g, "Sell-Zee").replace(/UI\/UX/g, "U I and U X").replace(/…/g, ",");
+
+function speakOne(text) {
+  return new Promise((resolve) => {
+    if (FAST) return setTimeout(resolve, 250);
+    const u = new SpeechSynthesisUtterance(spoken(text));
+    const v = voice(); if (v) { u.voice = v; u.lang = v.lang; }
+    if (AD) { u.rate = 1; u.pitch = 1; } else { u.rate = 1.04; u.pitch = 1.1; } // the ad keeps the voice untouched: sounds most natural
+    let done = false; const end = () => { if (!done) { done = true; resolve(); } };
+    u.onend = end; u.onerror = end;
+    setTimeout(end, 2500 + text.length * 95); // safety net if a voice never reports "end"
+    speechSynthesis.speak(u);
+  });
+}
+// the ad plays pre-recorded voice lines straight into the recording (one take, perfectly in sync)
+let CLIPS = null, clipCtx = null, clipDest = null; // CLIPS: { line text: AudioBuffer }
+function playClip(buf) {
+  return new Promise((r) => { const s = clipCtx.createBufferSource(); s.buffer = buf; s.connect(clipDest); s.onended = r; s.start(); });
+}
+async function say(text) {
+  if (AD) { // whole line at once: no sentence breaks in the voice
+    cap.textContent = text; cap.classList.add("on");
+    if (CLIPS && CLIPS[text]) await playClip(CLIPS[text]); else await speakOne(text);
+    cap.classList.remove("on"); return;
+  }
+  const parts = text.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [text];
+  for (const p of parts) {
+    cap.textContent = p.trim(); cap.classList.add("on");
+    await speakOne(p.trim());
+  }
+  cap.classList.remove("on");
+}
+function chapter(name) { chap.classList.remove("on"); if (!name) return; setTimeout(() => { chap.textContent = name; chap.classList.add("on"); }, 120); }
+
+/* ======================= driving the site ======================= */
+const W = () => frame.contentWindow, D = () => frame.contentDocument;
+// the ducks stay off the page until their own scenes (otherwise they'd react to the demo cursor)
+// in the ad, every page change is a soft fade through navy (hides the page loading)
+async function go(path, opts = {}) {
+  const curtain = $("#curtain");
+  if (AD && !FAST) { curtain.classList.add("on"); await new Promise((r) => setTimeout(r, 380)); }
+  await goRaw(path, opts);
+  if (AD && !FAST) { curtain.classList.remove("on"); await new Promise((r) => setTimeout(r, 200)); }
+}
+function goRaw(path, { ducks = false } = {}) {
+  return new Promise((resolve) => {
+    frame.onload = () => {
+      // no scrollbar inside the video frame
+      try { const st = D().createElement("style"); st.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"; D().head.append(st); } catch {}
+      setTimeout(resolve, FAST ? 300 : AD ? 900 : 1300);
+    };
+    const [p, hash = ""] = path.split("#");
+    frame.src = ducks ? path : p + (p.includes("?") ? "&" : "?") + "noducks" + (hash ? "#" + hash : "");
+  });
+}
+const cur = { x: 640, y: 380, busy: false };
+function placeCursor() { cursorEl.style.transform = `translate(${cur.x - 1}px, ${cur.y - 1}px)`; }
+function pointerAt(x, y, type = "pointermove") {
+  const doc = D(); if (!doc) return;
+  const target = doc.elementFromPoint(x, y) || doc.body;
+  const init = { clientX: x, clientY: y, bubbles: true, cancelable: true, pointerType: "mouse", pointerId: 1, isPrimary: true, view: W() };
+  target.dispatchEvent(new (W().PointerEvent)(type, init));
+  const mouse = { pointermove: "mousemove", pointerdown: "mousedown", pointerup: "mouseup" }[type];
+  if (mouse) target.dispatchEvent(new (W().MouseEvent)(mouse, init));
+}
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+async function moveTo(x, y, ms = 700) {
+  cur.busy = true; away = false;
+  const sx = cur.x, sy = cur.y, t0 = performance.now(), dur = FAST ? 80 : ms;
+  await new Promise((resolve) => {
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = ease(k);
+      cur.x = sx + (x - sx) * e; cur.y = sy + (y - sy) * e;
+      placeCursor(); pointerAt(cur.x, cur.y);
+      k < 1 ? requestAnimationFrame(step) : resolve();
+    };
+    requestAnimationFrame(step);
+  });
+  cur.busy = false;
+}
+// keeps the cursor gently "alive" so the pink duck doesn't come for it during the normal tour
+let fidget = false; // only needed while the ducks are on screen
+setInterval(() => { if (fidget && !cur.busy && D()) { cur.fx = !cur.fx; pointerAt(cur.x + (cur.fx ? 3 : -3), cur.y); } }, 220);
+// if the pink duck eats the (site's) cursor, hide ours too
+let away = false; // the demo "mouse" has left the page
+setInterval(() => { const eaten = D()?.documentElement.classList.contains("dk-cursor-eaten"); cursorEl.classList.toggle("gone", !!eaten || away); }, 60);
+
+async function smoothScroll(top, ms = 1400) {
+  const w = W(), start = w.scrollY, max = D().documentElement.scrollHeight - w.innerHeight;
+  top = Math.max(0, Math.min(max, top));
+  const t0 = performance.now(), dur = FAST ? 80 : ms;
+  await new Promise((resolve) => {
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      w.scrollTo(0, start + (top - start) * ease(k));
+      k < 1 ? requestAnimationFrame(step) : resolve();
+    };
+    requestAnimationFrame(step);
+  });
+  await sleep(250);
+}
+const el = (sel) => (typeof sel === "string" ? D().querySelector(sel) : sel);
+async function show(sel, offset = 230) {
+  const e = el(sel); if (!e) return null;
+  const r = e.getBoundingClientRect();
+  if (r.top < 100 || r.bottom > 600) await smoothScroll(W().scrollY + r.top - offset, 900);
+  return e;
+}
+async function hover(sel, ms = 700) {
+  const e = await show(sel); if (!e) return null;
+  const r = e.getBoundingClientRect();
+  await moveTo(r.left + Math.min(r.width / 2, 120), r.top + r.height / 2, ms);
+  return e;
+}
+async function click(sel) {
+  const e = await hover(sel); if (!e) return null;
+  await sleep(150);
+  const rip = document.createElement("div"); rip.className = "ripple";
+  rip.style.left = cur.x + "px"; rip.style.top = cur.y + "px"; stage.append(rip); setTimeout(() => rip.remove(), 600);
+  e.click(); await sleep(350);
+  return e;
+}
+async function type(sel, text, perChar = 55) {
+  const e = await click(sel); if (!e) return;
+  e.focus();
+  for (const ch of text) {
+    e.value += ch; e.dispatchEvent(new (W().Event)("input", { bubbles: true }));
+    await sleep(perChar);
+  }
+  e.dispatchEvent(new (W().Event)("change", { bubbles: true }));
+}
+async function choose(sel, index) {
+  const e = await click(sel); if (!e) return;
+  e.selectedIndex = index; e.dispatchEvent(new (W().Event)("change", { bubbles: true }));
+  await sleep(300);
+}
+async function scrollPage(stops = 4, ms = 1500) {
+  const h = D().documentElement.scrollHeight - W().innerHeight;
+  for (let i = 1; i <= stops; i++) { await smoothScroll((h * i) / stops, ms); await sleep(500); }
+}
+async function waitFor(test, max = 12000) {
+  const t0 = performance.now();
+  while (performance.now() - t0 < (FAST ? 1500 : max)) { try { if (test()) return true; } catch {} await sleep(150); }
+  return false;
+}
+function leavePage() { fidget = false; away = true; D().documentElement.dispatchEvent(new (W().MouseEvent)("mouseleave")); }
+const duck = (c) => D().querySelector(".duck-" + c);
+const rectOf = (e) => e.getBoundingClientRect();
+
+/* ======================= the tour ======================= */
+const SCENES = [
+  { chapter: "", say: "Hi! Welcome to Sel-Z-Tech! Let me show you around our website. It's packed with fun stuff, so stick with me!",
+    do: async () => { await sleep(4200); $("#title-card").classList.add("hide"); await go("/"); } },
+
+  { chapter: "Home", say: "This is our home page. That's our animated logo, and these glowing particle waves actually react to you. Move your mouse, or tap, and watch them ripple!",
+    do: async () => { await moveTo(300, 260, 900); for (const [x, y] of [[980, 330], [420, 420], [880, 230], [640, 300]]) await moveTo(x, y, 1100); } },
+
+  { chapter: "Home", say: "Scroll down and you'll find a quick intro about who we are, the services we offer, some of our featured work, and a sneak peek at the Creative Playground.",
+    do: async () => { await moveTo(1150, 400, 500); await scrollPage(5, 1500); } },
+
+  { chapter: "Menu", say: "The menu up top takes you anywhere: About Us, Services, Our Work, the Playground, and Contact.",
+    do: async () => {
+      await smoothScroll(0, 1200);
+      for (const t of ["About Us", "Services", "Our Work", "Creative Playground", "Contact"]) {
+        const a = [...D().querySelectorAll("header a")].find((x) => x.textContent.trim() === t);
+        if (a) await hover(a, 550); await sleep(250);
+      }
+    } },
+
+  { chapter: "About Us", say: "On the About page, you'll get to know us: our mission, our vision, and the values behind everything we build.",
+    do: async () => { await go("/about"); await moveTo(1150, 420, 500); await scrollPage(4, 1600); } },
+
+  { chapter: "Services", say: "Services shows everything we do: websites, software, cybersecurity, UI/UX design, branding, AI integration, and IT support. Tap any category in this bar to jump straight to it.",
+    do: async () => {
+      await go("/services"); await sleep(600);
+      const links = [...D().querySelectorAll(".svc-nav a")];
+      for (const a of links.slice(0, 4)) await hover(a, 450);
+      if (links[3]) await click(links[3]);
+      await sleep(900);
+    } },
+
+  { chapter: "Services", say: "Each service lists what's included, and every one has its own Request This Service button, which takes you straight to the quote form.",
+    do: async () => {
+      const btns = [...D().querySelectorAll("a.btn")].filter((b) => /Request This Service/i.test(b.textContent));
+      const vis = btns.find((b) => { const r = rectOf(b); return r.top > 120 && r.bottom < 640; }) || btns[3] || btns[0];
+      if (vis) { await hover(vis, 900); await sleep(1200); }
+    } },
+
+  { chapter: "Our Work", say: "Our Work is our portfolio. Click on any project to open up the details.",
+    do: async () => {
+      await go("/work"); await sleep(500);
+      const card = D().querySelector(".work-card");
+      if (card) { await click(card); await sleep(3200); const close = D().querySelector(".modal.open .modal-close"); if (close) await click(close); }
+    } },
+
+  { chapter: "Creative Playground", say: "And now, my favourite part. The Creative Playground! It's totally free, and you don't need an account. You can design a mug, a postcard, a poster, an avatar, a T-shirt, a water bottle, or even a pen.",
+    do: async () => {
+      await go("/playground"); await sleep(400);
+      await show("#tab-mug", 260);
+      for (const id of ["mug", "postcard", "poster", "avatar", "tshirt", "bottle", "pen"]) await hover("#tab-" + id, 480);
+      await click("#tab-mug");
+    } },
+
+  { chapter: "Creative Playground", say: "Let's make a mug! Type your text, hit Add text, and it pops right onto the 3D mug. Throw on a sticker or two, and you've got yourself a design.",
+    do: async () => {
+      // the mug starts blank (see run()), so nothing piles up on top of the sample design
+      await type("#ppmug-text", "Sel-Z-Tech", 90);
+      await click("#ppmug-addtext"); await sleep(700);
+      const st = [...D().querySelectorAll("#panel-mug [data-sticker]")];
+      const byKey = (k, i) => st.find((b) => b.dataset.sticker === k) || st[i];
+      // new items land in the middle: slide each sticker to its own spot (same as the arrow keys)
+      const nudge = async (key, n) => {
+        const c = D().querySelector("#p3-mug-canvas");
+        for (let i = 0; i < n; i++) { c?.dispatchEvent(new (W().KeyboardEvent)("keydown", { key, shiftKey: true, bubbles: true })); await sleep(28); }
+      };
+      const heart = byKey("heart", 0), spark = byKey("sparkle", 1);
+      if (heart) { await click(heart); await nudge("ArrowRight", 23); } await sleep(400);
+      if (spark) { await click(spark); await nudge("ArrowLeft", 23); } await sleep(400);
+      await hover("#mug-root canvas", 900); await sleep(1500);
+    } },
+
+  { chapter: "Creative Playground", say: "The T-shirt works the same way. Pick a shirt colour, choose where the print goes, and add your own text.",
+    do: async () => {
+      await click("#tab-tshirt"); await sleep(900);
+      const sw = [...D().querySelectorAll("#panel-tshirt .swatch")];
+      if (sw[2]) await click(sw[2]); await sleep(500);
+      await type("#ts-text", "Team Sel-Z", 90);
+      await click("#ts-addtext"); await sleep(900);
+    } },
+
+  { chapter: "Request as merch", say: "Love what you made? Download it for free! Or tap Request as merch, and we'll turn it into the real thing. Just add your name and email, and a phone number if you like, pick how many you want, and send it. Your request comes straight to our team, and we'll get back to you. I won't send this one, it's just a demo!",
+    do: async () => {
+      await hover("#ts-download", 800); await sleep(900);
+      const btn = D().querySelector("#panel-tshirt [data-merch]");
+      if (btn) await click(btn);
+      if (await waitFor(() => D().querySelector("#mm-name"), 6000)) {
+        await sleep(500);
+        await type("#mm-name", "Your Name", 70);
+        await type("#mm-email", "you@example.com", 55);
+        await type("#mm-phone", "(optional)", 40);
+        const q = D().querySelector("#mm-qty"); if (q) { await click(q); q.value = "2"; q.dispatchEvent(new (W().Event)("input", { bubbles: true })); }
+        await sleep(2200);
+        const close = D().querySelector(".modal.open .modal-close"); if (close) await click(close);
+      }
+    } },
+
+  { chapter: "Get a quote", say: "Ready to start a project? Head over to Contact. You can email us directly, or fill in this quick form to get a quote.",
+    do: async () => { await go("/contact"); await sleep(500); await hover("#email-btn", 900); await sleep(900); await show("#f-name", 200); } },
+
+  { chapter: "Get a quote", say: "Add your name and email, and your phone number if you'd like a call. Then tick the services you need. You can pick more than one!",
+    do: async () => {
+      await type("#f-name", "Your Name", 70);
+      await type("#f-email", "you@example.com", 50);
+      await type("#f-phone", "Your phone number", 45);
+      const boxes = [...D().querySelectorAll("#service-checks input")];
+      for (const b of [boxes[0], boxes[3]]) if (b) await click(b);
+    } },
+
+  { chapter: "Get a quote", say: "Choose a budget range, give your project a title, and tell us what you'd like to build.",
+    do: async () => {
+      await choose("#f-budget", 2);
+      await type("#f-title", "My new website", 70);
+      await type("#f-desc", "A modern website for my small business, with an online menu and a booking form.", 32);
+    } },
+
+  { chapter: "Get a quote", say: "Then pick how you'd like us to contact you: email, a phone call, or WhatsApp. You can even attach a file, like a brief or a sketch. Tick the consent box, hit Send, and we'll get back to you with a quote!",
+    do: async () => {
+      const r = [...D().querySelectorAll('input[name="preferred-contact"]')];
+      for (const x of r) await hover(x.closest("label") || x, 450);
+      if (r[2]) await click(r[2]);
+      await hover("#f-file", 700); await sleep(500);
+      await click("#f-consent");
+      await hover("#submit-btn", 800); await sleep(1500);
+    } },
+
+  { chapter: "Meet the ducks", say: "Oh! And have you met our ducks? They live on every page of the site.",
+    // the "mouse" stays off the page here, so the pink duck waits for fun fact #1
+    do: async () => { await go("/", { ducks: true }); await smoothScroll(0, 300); leavePage(); await sleep(1500); } },
+
+  { chapter: "Fun fact #1", say: "The pink duckling follows your cursor, but only when you stop moving. Rest your mouse, and she waddles over, leaving little footprints that fade away.",
+    do: async () => { fidget = false; await moveTo(760, 470, 900); await waitFor(() => duck("pink").classList.contains("walking"), 4000); await sleep(3500); } },
+
+  { chapter: "Fun fact #2", say: "Get too close, and uh oh, she turns evil! Red feathers, sharp teeth, and if you keep still, she'll actually eat your cursor! Don't worry, just move your mouse and it comes right back.",
+    do: async () => {
+      await waitFor(() => D().documentElement.classList.contains("dk-cursor-eaten"), 14000);
+      await sleep(2600);
+      await moveTo(cur.x + 160, cur.y - 120, 700); await moveTo(1050, 220, 900); fidget = true;
+    } },
+
+  { chapter: "Fun fact #3", say: "Her blue friend ignores you completely. He's busy pecking at words, tiles, and buttons, leaving little dents. They pop right back out as soon as you touch your mouse.",
+    do: async () => {
+      leavePage();
+      await waitFor(() => D().querySelectorAll(".dk-dent").length >= 3, 15000);
+      await sleep(1200);
+      fidget = false; cursorEl.classList.remove("gone");
+      await moveTo(1000, 250, 400); await moveTo(1040, 230, 400); await sleep(900);
+    } },
+
+  { chapter: "Fun fact #4", say: "But chase him with your cursor, and he turns evil too!",
+    do: async () => {
+      const b = duck("blue");
+      for (let i = 0; i < 26; i++) {
+        const r = rectOf(b);
+        await moveTo(r.left + 30 + Math.cos(i * 0.9) * 55, r.top + 10 + Math.sin(i * 0.9) * 35, 120);
+      }
+      await sleep(400);
+      await moveTo(1150, 180, 900); fidget = true; await sleep(1500);
+    } },
+
+  { chapter: "Fun fact #5", say: "And when nobody moves for a while, she falls fast asleep, and he runs over every so often to check on her. Cute, right?",
+    do: async () => {
+      leavePage();
+      await waitFor(() => duck("pink").classList.contains("asleep"), 15000);
+      await waitFor(() => duck("blue").classList.contains("talk"), 12000);
+      await sleep(2500);
+    } },
+
+  { chapter: "", say: "So that's Sel-Z-Tech! Explore our services, have fun in the Creative Playground, and when you're ready, send us a message for a quote. We can't wait to build something amazing with you. Bye!",
+    do: async () => { await sleep(1500); $("#end-card").classList.remove("hide"); } },
+];
+
+/* ======================= the short ad (?ad) ======================= */
+const AD_SCENES = [
+  { chapter: "", say: "Got a big idea? Sel-Z-Tech makes it real!",
+    do: async () => { await sleep(2600); $("#title-card").classList.add("hide"); await go("/"); } },
+
+  { chapter: "", say: "Websites, apps, cybersecurity, design and AI, all under one roof.",
+    do: async () => { await moveTo(300, 260, 700); for (const [x, y] of [[980, 330], [420, 420], [860, 240]]) await moveTo(x, y, 900); } },
+
+  { chapter: "", say: "Pick exactly what you need, and request it in one click.",
+    do: async () => {
+      await go("/services"); await sleep(300);
+      const links = [...D().querySelectorAll(".svc-nav a")];
+      for (const a of links.slice(0, 3)) await hover(a, 350);
+      if (links[3]) await click(links[3]); await sleep(500);
+      const btns = [...D().querySelectorAll("a.btn")].filter((b) => /Request This Service/i.test(b.textContent));
+      const vis = btns.find((b) => { const r = rectOf(b); return r.top > 120 && r.bottom < 640; }) || btns[3] || btns[0];
+      if (vis) await hover(vis, 600);
+    } },
+
+  { chapter: "", say: "Then play in our free Creative Playground. Design your own mug, T-shirt or poster, and we'll make it for real!",
+    do: async () => {
+      await go("/playground"); await sleep(300);
+      await click("#tab-mug"); await sleep(500);
+      await type("#ppmug-text", "Sel-Z-Tech", 60);
+      await click("#ppmug-addtext"); await sleep(500);
+      const st = [...D().querySelectorAll("#panel-mug [data-sticker]")];
+      const heart = st.find((b) => b.dataset.sticker === "heart") || st[0];
+      if (heart) {
+        await click(heart);
+        const c = D().querySelector("#p3-mug-canvas");
+        for (let i = 0; i < 23; i++) { c?.dispatchEvent(new (W().KeyboardEvent)("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true })); await sleep(25); }
+      }
+      await hover("#mug-root canvas", 700); await sleep(800);
+    } },
+
+  { chapter: "", say: "Ready to start? Fill in one quick form, and get your quote.",
+    do: async () => {
+      await go("/contact"); await show("#f-name", 200);
+      await type("#f-name", "Your Name", 45);
+      await type("#f-email", "you@example.com", 35);
+      const boxes = [...D().querySelectorAll("#service-checks input")];
+      for (const b of [boxes[0], boxes[3]]) if (b) await click(b);
+      await hover("#submit-btn", 600);
+    } },
+
+  { chapter: "", say: "Oh, and say hi to our ducks! Just don't let the pink one eat your cursor!",
+    do: async () => {
+      await go("/", { ducks: true }); await smoothScroll(0, 200);
+      await moveTo(760, 470, 700);
+      await waitFor(() => duck("pink").classList.contains("walking"), 3000);
+      await sleep(2500);
+    } },
+
+  { chapter: "", say: "Sel-Z-Tech. Technology, creativity, possibilities. Get your quote today!",
+    do: async () => { await sleep(300); cursorEl.classList.add("gone"); $("#end-card").classList.remove("hide"); } },
+];
+if (AD) $("#title-card .small").textContent = "";
+// when the video is made automatically, never show the setup box — go straight to the logo
+if (AD || qs.has("auto")) $("#start").style.display = "none";
+
+async function run() {
+  const SCENES_TO_PLAY = AD ? AD_SCENES : SCENES;
+  $("#start").style.display = "none"; // hidden, not removed: the narration still reads the chosen voice from it
+  // start the playground with clean designs (it remembers drafts in this browser)
+  Object.keys(localStorage).filter((k) => k.startsWith("selz-draft-")).forEach((k) => localStorage.removeItem(k));
+  // the mug and T-shirt start blank in the demo, so the text added on camera never overlaps the sample designs
+  localStorage.setItem("selz-draft-mug", JSON.stringify({ color: "#ffffff", elements: [] }));
+  localStorage.setItem("selz-draft-tshirt", JSON.stringify({ color: "#01112d", area: "standard", elements: [] }));
+  cursorEl.classList.toggle("gone", AD); placeCursor(); // the ad opens on a clean logo
+  if (FROM > 0) { $("#title-card").classList.add("hide"); await go(qs.get("page") || "/", { ducks: qs.has("ducks") }); } // testing: ?from=N&page=/x
+  for (let i = FROM; i < SCENES_TO_PLAY.length; i++) {
+    const s = SCENES_TO_PLAY[i];
+    chapter(s.chapter);
+    window.__scene = i;
+    await Promise.all([say(s.say), s.do ? s.do().catch((e) => console.warn("scene", i, e)) : null]);
+    await sleep(AD ? 120 : 450);
+  }
+  chapter(""); cursorEl.classList.add("gone");
+  window.__done = true;
+}
+
+$("#test").addEventListener("click", () => { speechSynthesis.cancel(); speakOne("Hi! Welcome to Sel-Z-Tech. Let's have some fun!"); });
+$("#go").addEventListener("click", () => {
+  speechSynthesis.cancel();
+  if (!FAST && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  setTimeout(run, 600);
+});
+
+/* ======================= automated recording (driven from PowerShell) =======================
+   Records this tab's picture to an MP4; the narration is recorded separately from the speakers
+   and the two are joined afterwards by mux.html. */
+window.__autoRecord = async (voiceName) => {
+  if (voiceName) { const o = [...$("#voice").options].find((x) => x.value.includes(voiceName)); if (o) $("#voice").value = o.value; }
+  $("#start").style.display = "none";
+  const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
+  const type = ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8000000 });
+  const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  await new Promise((r) => setTimeout(r, 800));
+  const started = new Promise((r) => { rec.onstart = r; });
+  rec.start(1000); await started; const t0 = Date.now();
+  await run();
+  await new Promise((r) => setTimeout(r, 3500)); // hold on the end card
+  const stopped = new Promise((r) => { rec.onstop = r; });
+  rec.stop(); await stopped; stream.getTracks().forEach((t) => t.stop());
+  const blob = new Blob(chunks, { type: type.split(";")[0] });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "demo-video." + (type.includes("mp4") ? "mp4" : "webm"); document.body.append(a); a.click();
+  return { t0, type, size: blob.size, secs: (Date.now() - t0) / 1000 };
+};
+
+/* ======================= the ad, in one take (driven from PowerShell) =======================
+   1) __speakLines: the voice reads every line once while the speakers are recorded to a WAV.
+   2) __autoRecordAd: those recorded lines are cut out and played straight into the recording
+      together with the picture, so the MP4 is made in one pass (no second encode, exact sync). */
+window.__speakLines = async (voiceName) => {
+  const o = [...$("#voice").options].find((x) => x.value.includes(voiceName)); if (o) $("#voice").value = o.value;
+  const marks = [];
+  for (const s of AD_SCENES) {
+    const t = Date.now(); await speakOne(s.say); marks.push({ text: s.say, s: t, e: Date.now() });
+    await new Promise((r) => setTimeout(r, 900));
+  }
+  return marks;
+};
+window.__autoRecordAd = async (wavUrl, marksUrl, wavStartMs) => {
+  // ask for the tab picture first, while the start "click" still counts
+  const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
+  const marks = await (await fetch(marksUrl)).json();
+  clipCtx = new AudioContext(); await clipCtx.resume();
+  clipDest = clipCtx.createMediaStreamDestination();
+  const wav = await clipCtx.decodeAudioData(await (await fetch(wavUrl)).arrayBuffer());
+  const sr = wav.sampleRate, ch = [...Array(wav.numberOfChannels)].map((_, i) => wav.getChannelData(i));
+  CLIPS = {}; const lens = [];
+  marks.forEach((m, i) => {
+    // look between the end of the previous line and a little after this one, then trim the silence
+    const from = Math.max(0, Math.round(((i ? marks[i - 1].e : m.s - 600) - wavStartMs) / 1000 * sr));
+    const to = Math.min(wav.length, Math.round((m.e + 500 - wavStartMs) / 1000 * sr));
+    const loud = (k) => ch.some((c) => Math.abs(c[k]) > 0.012);
+    let a = from; while (a < to && !loud(a)) a++;
+    let b = to - 1; while (b > a && !loud(b)) b--;
+    a = Math.max(from, a - Math.round(0.05 * sr)); b = Math.min(to, b + Math.round(0.18 * sr));
+    if (b - a < sr * 0.3) return; // nothing usable: falls back to live speech
+    const buf = clipCtx.createBuffer(ch.length, b - a, sr);
+    ch.forEach((c, k) => buf.copyToChannel(c.subarray(a, b), k));
+    CLIPS[m.text] = buf; lens.push(+(buf.duration.toFixed(2)));
+  });
+  const mixed = new MediaStream([stream.getVideoTracks()[0], clipDest.stream.getAudioTracks()[0]]);
+  const type = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(mixed, { mimeType: type, videoBitsPerSecond: 10000000, audioBitsPerSecond: 192000 });
+  const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  await new Promise((r) => setTimeout(r, 900));
+  const started = new Promise((r) => { rec.onstart = r; });
+  rec.start(1000); await started; const t0 = Date.now();
+  await run();
+  await new Promise((r) => setTimeout(r, 3000)); // hold on the end card
+  const stopped = new Promise((r) => { rec.onstop = r; });
+  rec.stop(); await stopped; stream.getTracks().forEach((t) => t.stop());
+  const blob = new Blob(chunks, { type: "video/mp4" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "Sel-Z-Tech-ad.mp4"; document.body.append(a); a.click();
+  return { type, size: blob.size, secs: (Date.now() - t0) / 1000, clips: lens };
+};
+
+/* ======================= recording to an MP4 file ======================= */
+let recorder = null, recStream = null, recType = "", chunks = [];
+const pickType = () => ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4",
+  "video/webm;codecs=vp9,opus", "video/webm"].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+function stopRecording() {
+  return new Promise((resolve) => {
+    if (!recorder || recorder.state === "inactive") return resolve(null);
+    recorder.onstop = () => {
+      const ext = recType.includes("mp4") ? "mp4" : "webm";
+      const name = `Sel-Z-Tech-demo.${ext}`;
+      const blob = new Blob(chunks, { type: (recType.split(";")[0]) || "video/webm" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click();
+      recStream.getTracks().forEach((t) => t.stop());
+      resolve(name);
+    };
+    recorder.stop();
+  });
+}
+$("#rec").addEventListener("click", async () => {
+  speechSynthesis.cancel();
+  recType = pickType();
+  if (!recType || !navigator.mediaDevices?.getDisplayMedia) { alert("This browser can't record the screen. Please open this page in Microsoft Edge."); return; }
+  try {
+    recStream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: 30, width: { ideal: 1920 }, height: { ideal: 1080 }, cursor: "never" },
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      systemAudio: "include", selfBrowserSurface: "include", monitorTypeSurfaces: "include", surfaceSwitching: "exclude",
+    });
+  } catch { return; } // cancelled the picker
+  if (!recStream.getAudioTracks().length &&
+      !confirm("No sound is being shared, so the video would be silent.\n\nClick Cancel, then try again and switch on \"Also share system audio\".\nClick OK to record without the voice anyway.")) {
+    recStream.getTracks().forEach((t) => t.stop()); return;
+  }
+  recorder = new MediaRecorder(recStream, { mimeType: recType, videoBitsPerSecond: 8000000, audioBitsPerSecond: 160000 });
+  chunks = []; recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  const whole = recStream.getVideoTracks()[0].getSettings().displaySurface !== "browser"; // whole screen → go full screen
+  $("#ready").style.display = "grid";
+  $("#ready button").onclick = async () => {
+    $("#ready").remove();
+    if (whole && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen().catch(() => {});
+    await new Promise((r) => setTimeout(r, 900));
+    recorder.start(1000);
+    await run();
+    await new Promise((r) => setTimeout(r, 3000)); // hold on the end card
+    const name = await stopRecording();
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    if (name) { $("#saved-name").textContent = name; $("#saved").style.display = "grid"; }
+  };
+  // if you press "Stop sharing" early, still save what was recorded
+  recStream.getVideoTracks()[0].addEventListener("ended", async () => {
+    const name = await stopRecording();
+    if (name) { $("#saved-name").textContent = name + " (stopped early)"; $("#saved").style.display = "grid"; }
+  });
+});
+placeCursor();
+</script>
+</body>
+</html>

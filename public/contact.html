@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact &amp; Project Request | Sel-Z-Tech</title>
+  <meta name="description" content="Contact Sel-Z-Tech and request a quote for websites, software, cybersecurity, design, AI integration or IT support.">
+  <meta name="theme-color" content="#01112d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sel-Z-Tech">
+  <meta property="og:title" content="Start a Project with Sel-Z-Tech">
+  <meta property="og:description" content="Tell us about your idea and request a quote.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">{ "imports": { "three": "/js/vendor/three/build/three.module.js", "three/addons/": "/js/vendor/three/examples/jsm/" } }</script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/contact.js"></script>
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero page-hero-short" aria-labelledby="page-title">
+      <div class="wave-host" data-waves="ribbon" data-density=".8" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Contact us</span>
+        <h1 id="page-title" data-split>Let's talk about your idea.</h1>
+        <p class="lead reveal">Tell us what you'd like to build. We'll review your request and get back to you with next steps.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:30px">
+      <div class="container contact-grid">
+        <aside class="reveal" aria-labelledby="ci-title">
+          <h2 id="ci-title" style="font-size:1.8rem">Get in touch</h2>
+          <p>Prefer to reach out directly? We'd love to hear from you.</p>
+          <div id="contact-methods"></div>
+          <a class="btn btn-primary" id="email-btn" href="mailto:selztech5@gmail.com" style="margin-top:10px">Email us</a>
+          <div class="socials" id="contact-socials"></div>
+        </aside>
+
+        <div class="card form-card reveal" id="inquiry" style="scroll-margin-top:110px">
+          <div id="form-wrap">
+            <h2 style="font-size:1.9rem">Project inquiry</h2>
+            <p style="font-size:.92rem">Fields marked <span class="req">*</span> are required.</p>
+            <form name="project-inquiry" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate id="inquiry-form">
+              <input type="hidden" name="form-name" value="project-inquiry">
+              <input type="hidden" name="services" id="services-hidden">
+              <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-name">Full name <span class="req">*</span></label>
+                  <input class="input" id="f-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="e-name">
+                  <span class="err-msg" id="e-name"></span>
+                </div>
+                <div class="field">
+                  <label for="f-email">Email address <span class="req">*</span></label>
+                  <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="e-email">
+                  <span class="err-msg" id="e-email"></span>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Phone number <span id="phone-req" class="req" hidden>*</span></label>
+                  <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="e-phone">
+                  <span class="err-msg" id="e-phone"></span>
+                </div>
+                <div class="field">
+                  <label for="f-budget">Budget range <span style="color:var(--ink-mute);font-weight:400">(optional)</span></label>
+                  <select class="input" id="f-budget" name="budget">
+                    <option value="">Prefer not to say</option>
+                    <option>Under $250</option>
+                    <option>$250 – $500</option>
+                    <option>$500 – $1,000</option>
+                    <option>$1,000 – $2,500</option>
+                    <option>$2,500 – $5,000</option>
+                    <option>Above $5,000</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+
+                <fieldset class="field full" style="border:0;padding:0;margin:0 0 12px" aria-describedby="e-services">
+                  <legend class="label" style="margin-bottom:8px">Service(s) required <span class="req">*</span> <span style="color:var(--ink-mute);font-weight:400">— choose all that apply</span></legend>
+                  <div class="check-grid" id="service-checks"></div>
+                  <span class="err-msg" id="e-services"></span>
+                </fieldset>
+
+                <div class="field full">
+                  <label for="f-title">Project title <span class="req">*</span></label>
+                  <input class="input" id="f-title" name="project-title" required maxlength="150" aria-describedby="e-title">
+                  <span class="err-msg" id="e-title"></span>
+                </div>
+                <div class="field full">
+                  <label for="f-desc">Project description <span class="req">*</span></label>
+                  <textarea class="input" id="f-desc" name="description" required minlength="20" maxlength="5000" aria-describedby="e-desc" placeholder="What would you like to build? Who is it for? Any deadlines or examples you like?"></textarea>
+                  <span class="err-msg" id="e-desc"></span>
+                </div>
+
+                <fieldset class="field full" style="border:0;padding:0;margin:0 0 12px" aria-describedby="e-contact">
+                  <legend class="label" style="margin-bottom:8px">Preferred contact method <span class="req">*</span></legend>
+                  <div class="radio-row">
+                    <label class="check"><input type="radio" name="preferred-contact" value="Email" required> Email</label>
+                    <label class="check"><input type="radio" name="preferred-contact" value="Phone call"> Phone call</label>
+                    <label class="check"><input type="radio" name="preferred-contact" value="WhatsApp"> WhatsApp</label>
+                  </div>
+                  <span class="err-msg" id="e-contact"></span>
+                </fieldset>
+
+                <div class="field full">
+                  <label for="f-file">Attachment <span style="color:var(--ink-mute);font-weight:400">(optional — PDF, Word, PowerPoint, image or text, max 8 MB)</span></label>
+                  <input class="input" id="f-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp" aria-describedby="e-file">
+                  <span class="err-msg" id="e-file"></span>
+                </div>
+              </div>
+
+              <div class="privacy-note">
+                <strong>Privacy notice:</strong> We use the details you share only to respond to your inquiry and discuss your project. We don't sell your information or share it for marketing. Submissions are stored securely by our form provider, and you can ask us to delete your data at any time by emailing <a href="mailto:selztech5@gmail.com">selztech5@gmail.com</a>.
+              </div>
+              <label class="consent">
+                <input type="checkbox" name="consent" value="yes" id="f-consent" required aria-describedby="e-consent">
+                <span>I agree that Sel-Z-Tech may use these details to respond to my inquiry. <span class="req">*</span></span>
+              </label>
+              <span class="err-msg" id="e-consent"></span>
+
+              <div style="margin-top:24px">
+                <button class="btn btn-primary" type="submit" id="submit-btn"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Send Inquiry</span></button>
+              </div>
+              <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

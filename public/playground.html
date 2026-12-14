@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Creative Playground | Sel-Z-Tech</title>
+  <meta name="description" content="Design a 3D coffee mug, create postcards and mini posters, and build your own avatar in the Sel-Z-Tech Creative Playground.">
+  <meta name="theme-color" content="#01112d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sel-Z-Tech">
+  <meta property="og:title" content="Creative Playground | Sel-Z-Tech">
+  <meta property="og:description" content="Free interactive design tools — mug designer, postcards, posters and avatars.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600;700&family=Great+Vibes&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">{ "imports": { "three": "/js/vendor/three/build/three.module.js", "three/addons/": "/js/vendor/three/examples/jsm/" } }</script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/playground.js"></script>
+</head>
+<body data-page="playground">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero page-hero-short" aria-labelledby="page-title">
+      <div class="wave-host" data-waves="ribbon" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Creative Playground</span>
+        <h1 id="page-title" data-split>Play. Design. Create.</h1>
+        <p class="lead reveal">Experiment with our free design tools. Design mugs, T-shirts, water bottles, pens, postcards and more — free, right in your browser, and download them as PNG images. Love your design? Tap <strong>Request as merch</strong> and we'll turn it into the real thing.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px" aria-label="Design tools">
+      <div class="container">
+        <div class="tool-tabs" role="tablist" aria-label="Choose a tool">
+          <button class="tool-tab" role="tab" id="tab-mug" aria-controls="panel-mug" aria-selected="true">Coffee Mug</button>
+          <button class="tool-tab" role="tab" id="tab-postcard" aria-controls="panel-postcard" aria-selected="false" tabindex="-1">Postcard</button>
+          <button class="tool-tab" role="tab" id="tab-poster" aria-controls="panel-poster" aria-selected="false" tabindex="-1">Mini Poster</button>
+          <button class="tool-tab" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="false" tabindex="-1">Avatar</button>
+          <button class="tool-tab" role="tab" id="tab-tshirt" aria-controls="panel-tshirt" aria-selected="false" tabindex="-1">T-shirt <span class="tab-lock">New</span></button>
+          <button class="tool-tab" role="tab" id="tab-bottle" aria-controls="panel-bottle" aria-selected="false" tabindex="-1">Water Bottle <span class="tab-lock">New</span></button>
+          <button class="tool-tab" role="tab" id="tab-pen" aria-controls="panel-pen" aria-selected="false" tabindex="-1">Pen <span class="tab-lock">New</span></button>
+          <button class="tool-tab" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">More Experiments</button>
+        </div>
+
+        <div class="tool-panel" role="tabpanel" id="panel-mug" aria-labelledby="tab-mug">
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Design your coffee mug</h2><p style="margin:0 auto;max-width:60ch">Pick a colour, add names, messages and stickers, then spin your mug in 3D.</p></div>
+          <div id="mug-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-postcard" aria-labelledby="tab-postcard" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Design your postcard</h2><p style="margin:0 auto;max-width:60ch">Birthday, thank-you, greeting, appreciation or a personal note — start from a template and make it yours.</p></div>
+          <div id="postcard-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-poster" aria-labelledby="tab-poster" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Mini Poster Studio</h2><p style="margin:0 auto;max-width:60ch">Choose a template, write your heading and details, add icons and colours.</p></div>
+          <div id="poster-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Avatar Creator</h2><p style="margin:0 auto;max-width:60ch">Hairstyles, clothing, accessories, colours and backgrounds — build a character that feels like you.</p></div>
+          <div id="avatar-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-tshirt" aria-labelledby="tab-tshirt" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Design your T-shirt</h2><p style="margin:0 auto;max-width:60ch">Choose a shirt colour and print size, then add your words, graphics and stickers.</p></div>
+          <div id="tshirt-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-bottle" aria-labelledby="tab-bottle" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Design your clear water bottle</h2><p style="margin:0 auto;max-width:60ch">Your print floats on clear plastic — pick a tint and lid colour and spin it in 3D.</p></div>
+          <div id="bottle-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-pen" aria-labelledby="tab-pen" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Design your branded pen</h2><p style="margin:0 auto;max-width:60ch">Add a name, logo-style text or a message along the barrel. Perfect for events and gifts.</p></div>
+          <div id="pen-root"></div>
+        </div>
+        <div class="tool-panel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden>
+          <div class="section-head center" style="margin-bottom:28px"><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">More creative experiments</h2><p style="margin:0 auto;max-width:60ch">Small playful experiments. New ones will appear here over time.</p></div>
+          <div class="grid grid-3">
+            <div class="card" style="grid-column:span 2">
+              <h3>Particle Sketch</h3>
+              <p style="font-size:.93rem">Draw with glowing particles. Press and drag (or touch) on the canvas.</p>
+              <canvas id="particle-sketch" aria-label="Particle drawing canvas. Press and drag to draw glowing particles."></canvas>
+              <div class="row" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="ps-clear">Clear</button><span class="stage-hint">Colours cycle through pink, gold and copper.</span></div>
+            </div>
+            <div class="grid" style="gap:inherit">
+              <div class="card exp-card"><div><span class="soon">Coming soon</span><h3 style="margin-top:8px">Colour Palette Lab</h3><p style="font-size:.9rem">Generate harmonious brand palettes.</p></div></div>
+              <div class="card exp-card"><div><span class="soon">Coming soon</span><h3 style="margin-top:8px">Pattern Maker</h3><p style="font-size:.9rem">Create seamless patterns for print and web.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Love what you made?</span>
+          <h2>Let's design something real together.</h2>
+          <p class="lead" style="margin-inline:auto">From branded merchandise to full digital experiences — we can bring your ideas to life.</p>
+          <div class="btn-row"><a class="btn btn-primary" href="/contact?service=graphic-design#inquiry">Request a Design</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

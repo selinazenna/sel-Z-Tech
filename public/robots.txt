@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /admin
+
+# Replace the domain below with your live domain (see README → "Custom domain").
+Sitemap: https://sel-z-tech.netlify.app/sitemap.xml

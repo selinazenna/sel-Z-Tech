@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+
+# Netlify local folder
+.netlify/
+
+# Claude local settings
+.claude/settings.local.json
+
+# Demo-video render output (large, regenerable)
+dev/_render/

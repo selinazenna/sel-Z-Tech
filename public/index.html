@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sel-Z-Tech | Creative Technology &amp; Digital Solutions</title>
+  <meta name="description" content="Sel-Z-Tech delivers website development, software solutions, cybersecurity, UI/UX design, graphic design and AI integration.">
+  <meta name="theme-color" content="#01112d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sel-Z-Tech">
+  <meta property="og:title" content="Sel-Z-Tech | Creative Technology &amp; Digital Solutions">
+  <meta property="og:description" content="Sel-Z-Tech delivers website development, software solutions, cybersecurity, UI/UX design, graphic design and AI integration.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">{ "imports": { "three": "/js/vendor/three/build/three.module.js", "three/addons/": "/js/vendor/three/examples/jsm/" } }</script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" id="hero-stage" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div id="hero-logo" data-logo-anim></div>
+        <h1 id="hero-title">Technology<span class="dot">.</span> <span class="grad-text">Creativity</span><span class="dot">.</span> Possibilities<span class="dot">.</span></h1>
+        <p class="lead">At Sel-Z-Tech, we transform ideas into digital experiences. From websites and software development to cybersecurity, creative design and AI-powered solutions, we help bring your vision to life.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/services">Explore Our Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="/contact#inquiry">Start a Project</a>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll</span>
+      <span class="hero-hint" aria-hidden="true">Move or tap to ripple the waves</span>
+    </section>
+
+    <!-- ANNOUNCEMENTS (managed from the admin dashboard) -->
+    <section class="section-tight" id="announcements" aria-label="Announcements" hidden>
+      <div class="container ann-list"></div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="section" aria-labelledby="intro-title">
+      <div class="container split">
+        <div>
+          <span class="eyebrow reveal">Who we are</span>
+          <h2 id="intro-title" data-split>Where technology meets imagination.</h2>
+          <p class="lead reveal">Sel-Z-Tech is a creative technology company. We combine development, design and problem-solving to help individuals, startups and businesses establish and grow their digital presence — with work that is practical, polished and full of personality.</p>
+          <a class="link-arrow reveal" href="/about">Discover our story</a>
+        </div>
+        <div class="reveal reveal-right">
+          <p class="intro-quote">“Every idea deserves a beautiful, working digital home.”</p>
+          <div class="pillars">
+            <div><strong>Innovate</strong><span>Fresh thinking for every brief</span></div>
+            <div><strong>Build</strong><span>Reliable, modern technology</span></div>
+            <div><strong>Transform</strong><span>Real impact for your goals</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-glow">
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section" aria-labelledby="svc-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow reveal">What we do</span>
+          <h2 id="svc-title" data-split>Digital solutions, crafted with care.</h2>
+          <p class="lead reveal" style="margin-inline:auto">Eight areas of expertise — one creative team. Pick a service to see what's included.</p>
+        </div>
+        <div class="grid grid-4" id="services-preview"></div>
+        <div class="center" style="margin-top:44px"><a class="btn btn-ghost reveal" href="/services">View all services</a></div>
+      </div>
+    </section>
+
+    <!-- RIBBON TRANSITION -->
+    <div class="wave-host" data-waves="ribbon" data-density=".8" style="height:260px" aria-hidden="true"></div>
+
+    <!-- FEATURED WORK -->
+    <section class="section" aria-labelledby="work-title" style="padding-top:40px">
+      <div class="container">
+        <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:none">
+          <div style="max-width:640px">
+            <span class="eyebrow reveal">Featured work</span>
+            <h2 id="work-title" data-split>Selected projects &amp; concepts.</h2>
+          </div>
+          <a class="link-arrow reveal" href="/work">See the full portfolio</a>
+        </div>
+        <div class="work-grid" id="featured-work"></div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND PREVIEW -->
+    <section class="section-tight" aria-labelledby="pg-title">
+      <div class="container">
+        <div class="pg-preview reveal">
+          <div class="wave-host" data-waves="ribbon" aria-hidden="true"></div>
+          <div class="pg-content">
+            <span class="eyebrow">Creative Playground</span>
+            <h2 id="pg-title">Come play with design.</h2>
+            <p class="lead">Design your own coffee mug in 3D, craft a postcard, make a mini poster or build an avatar — then download your creation.</p>
+            <div class="pg-tools-list">
+              <span class="badge">3D Mug Designer</span><span class="badge">Postcards</span><span class="badge">Poster Studio</span><span class="badge">Avatar Creator</span>
+            </div>
+            <a class="btn btn-pink" href="/playground">Enter the Playground <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Let's work together</span>
+          <h2 data-split>Have an idea? Let's build it.</h2>
+          <p class="lead" style="margin-inline:auto">Tell us about your project and we'll help you shape it into something remarkable.</p>
+          <div class="btn-row"><a class="btn btn-primary" href="/contact#inquiry">Start Your Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
