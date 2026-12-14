@@ -296,4 +296,5 @@ initCursor();
 initWaveHosts();
 initAccountsAndAnnouncements();
 initAdminShortcut();
+import("./jelly.js"); // Jelly, the little jellyfish companion, on every page
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

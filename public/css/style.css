@@ -653,3 +653,6 @@ table.data td { color: var(--ink-soft); }
 .save-status { font-size: .8rem; color: var(--ink-soft); align-self: center; }
 .data .link-btn, .row .link-btn, p .link-btn, td .link-btn { display: inline; padding: 0; margin: 0; }
 .gate .eyebrow svg { width: 16px; height: 16px; vertical-align: -3px; }
+
+/* ---------- Jelly: tiny jellyfish companion (drawn by js/jelly.js) ---------- */
+.jelly-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
