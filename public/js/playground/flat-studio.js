@@ -21,7 +21,7 @@ export function createFlatStudio(root, cfg) {
             ${cfg.backgrounds.map((k) => `<button type="button" class="opt-btn" data-bg="${k}" aria-pressed="false">${BACKGROUNDS[k].label}</button>`).join("")}
           </div>
           <div class="field" style="margin-top:12px"><span class="label">Or a solid colour</span>
-            <div class="row">${swatchRow(["#ffffff", "#fde2ea", "#f7f1e6", "#1f0610", "#641a35", "#d9479d", "#ffc93c"], "", "data-bgcolor")}<input type="color" id="${p}-bgpick" value="#ffffff" aria-label="Custom background colour"></div>
+            <div class="row">${swatchRow(["#ffffff", "#fde2ea", "#f7f1e6", "#01112d", "#173a70", "#d9479d", "#e3b45a"], "", "data-bgcolor")}<input type="color" id="${p}-bgpick" value="#ffffff" aria-label="Custom background colour"></div>
           </div>
         </div>
       </div>
@@ -101,29 +101,29 @@ export function initPostcard(root) {
     prefix: "pc", W: 1500, H: 1000, filename: "sel-z-tech-postcard.png",
     hint: "Postcard · 1500 × 1000",
     templateTitle: "Card type",
-    textDefaults: { font: "Playfair Display", color: "#1f0610" },
+    textDefaults: { font: "Playfair Display", color: "#01112d" },
     backgrounds: ["blush", "midnight", "gold", "confetti", "sunset", "waves", "sage", "paper", "dots"],
     defaultTemplate: "birthday",
     templates: {
       birthday: { label: "Birthday", bg: "confetti", elements: (W, H) => [
         T("Happy Birthday", W / 2, H * 0.4, 150, "Great Vibes", "#d9479d"),
         T("Wishing you a year full of joy", W / 2, H * 0.6, 50, "Jost", "#6a4533", { weight: 600 }),
-        S("cake", "#ff6aa8", W * 0.2, H * 0.78, 170), S("balloon", "#ffc93c", W * 0.84, H * 0.25, 190, { rot: 0.2 }), S("star", "#ffc93c", W * 0.15, H * 0.2, 90)] },
+        S("cake", "#ff6aa8", W * 0.2, H * 0.78, 170), S("balloon", "#e3b45a", W * 0.84, H * 0.25, 190, { rot: 0.2 }), S("star", "#e3b45a", W * 0.15, H * 0.2, 90)] },
       thanks: { label: "Thank you", bg: "gold", elements: (W, H) => [
-        T("Thank You", W / 2, H * 0.42, 170, "Great Vibes", "#e0a800"),
-        T("for being wonderful", W / 2, H * 0.62, 56, "Bodoni Moda", "#1f0610", { italic: true, weight: 500 }),
-        S("flourish", "#ffc93c", W / 2, H * 0.76, 220), S("heart", "#ff6aa8", W * 0.8, H * 0.24, 80, { rot: 0.3 })] },
+        T("Thank You", W / 2, H * 0.42, 170, "Great Vibes", "#b9852f"),
+        T("for being wonderful", W / 2, H * 0.62, 56, "Bodoni Moda", "#01112d", { italic: true, weight: 500 }),
+        S("flourish", "#e3b45a", W / 2, H * 0.76, 220), S("heart", "#ff6aa8", W * 0.8, H * 0.24, 80, { rot: 0.3 })] },
       greeting: { label: "Greeting", bg: "midnight", elements: (W, H) => [
-        T("Warm Greetings", W / 2, H * 0.44, 130, "Bodoni Moda", "#ffe27a"),
+        T("Warm Greetings", W / 2, H * 0.44, 130, "Bodoni Moda", "#f6d98f"),
         T("Sending you light & good wishes", W / 2, H * 0.62, 50, "Jost", "#f2a9bb", { weight: 600 }),
-        S("moon", "#ffe27a", W * 0.85, H * 0.2, 150), S("sparkle", "#ff6aa8", W * 0.14, H * 0.78, 110)] },
+        S("moon", "#f6d98f", W * 0.85, H * 0.2, 150), S("sparkle", "#ff6aa8", W * 0.14, H * 0.78, 110)] },
       appreciation: { label: "Appreciation", bg: "sage", elements: (W, H) => [
         T("You are appreciated", W / 2, H * 0.42, 110, "Playfair Display", "#2f5a3a", { weight: 700 }),
         T("Thank you for everything you do", W / 2, H * 0.6, 48, "Jost", "#4f8a5b", { weight: 600 }),
         S("tulip", "#ff6aa8", W * 0.16, H * 0.74, 200), S("flower", "#f2a9bb", W * 0.86, H * 0.26, 150)] },
       personal: { label: "Personal note", bg: "blush", elements: (W, H) => [
         T("Dear friend,", W * 0.5, H * 0.3, 90, "Great Vibes", "#6a4533"),
-        T("Write your personal message here.\nDouble-check, then download!", W / 2, H * 0.55, 52, "Bodoni Moda", "#1f0610", { weight: 500 }),
+        T("Write your personal message here.\nDouble-check, then download!", W / 2, H * 0.55, 52, "Bodoni Moda", "#01112d", { weight: 500 }),
         T("— Your name", W * 0.68, H * 0.78, 60, "Great Vibes", "#d9479d"),
         S("hearts", "#ff6aa8", W * 0.15, H * 0.78, 130)] },
       blank: { label: "Blank", bg: "paper", elements: () => [] }
@@ -145,23 +145,23 @@ export function initPoster(root) {
     templates: {
       event: { label: "Event", bg: "geo", elements: (W, H) => [
         T("TECH\nMEETUP", W * 0.5, H * 0.42, 170, "Bebas Neue", "#ffffff"),
-        T("Saturday · 10:00 AM · Community Hall", W / 2, H * 0.62, 34, "Jost", "#ffe27a", { weight: 700 }),
+        T("Saturday · 10:00 AM · Community Hall", W / 2, H * 0.62, 34, "Jost", "#f6d98f", { weight: 700 }),
         T("Join us for talks, demos and networking. Everyone is welcome — bring a friend and your big ideas!", W / 2, H * 0.73, 30, "Jost", "#f2a9bb", { wrap: 640 }),
-        S("rocket", "#ffe27a", W * 0.8, H * 0.86, 140, { rot: 0.4 })] },
+        S("rocket", "#f6d98f", W * 0.8, H * 0.86, 140, { rot: 0.4 })] },
       minimal: { label: "Minimal", bg: "paper", elements: (W, H) => [
-        T("Less is more.", W / 2, H * 0.4, 110, "Playfair Display", "#1f0610", { weight: 700 }),
+        T("Less is more.", W / 2, H * 0.4, 110, "Playfair Display", "#01112d", { weight: 700 }),
         T("A quiet poster with a strong message. Replace this text with your own.", W / 2, H * 0.55, 34, "Jost", "#6a4533", { wrap: 600 }),
-        S("ring", "#ffc93c", W / 2, H * 0.78, 160)] },
+        S("ring", "#e3b45a", W / 2, H * 0.78, 160)] },
       bold: { label: "Bold sale", bg: "sunset", elements: (W, H) => [
         T("BIG\nSALE", W / 2, H * 0.36, 230, "Bebas Neue", "#ffffff"),
-        T("UP TO 50% OFF", W / 2, H * 0.63, 80, "Bebas Neue", "#1f0610"),
-        T("This weekend only", W / 2, H * 0.72, 40, "Jost", "#1f0610", { weight: 700 }),
-        S("burst", "#ffe27a", W * 0.82, H * 0.14, 180, { rot: 0.2 })] },
+        T("UP TO 50% OFF", W / 2, H * 0.63, 80, "Bebas Neue", "#01112d"),
+        T("This weekend only", W / 2, H * 0.72, 40, "Jost", "#01112d", { weight: 700 }),
+        S("burst", "#f6d98f", W * 0.82, H * 0.14, 180, { rot: 0.2 })] },
       announce: { label: "Announcement", bg: "midnight", elements: (W, H) => [
         T("We're Launching", W / 2, H * 0.36, 110, "Great Vibes", "#f2a9bb"),
-        T("SOMETHING NEW", W / 2, H * 0.48, 90, "Bodoni Moda", "#ffe27a"),
+        T("SOMETHING NEW", W / 2, H * 0.48, 90, "Bodoni Moda", "#f6d98f"),
         T("Stay tuned for the big reveal. Follow us for updates.", W / 2, H * 0.6, 32, "Jost", "#ffffff", { wrap: 600 }),
-        S("sparkle", "#ffe27a", W * 0.2, H * 0.2, 100), S("sparkle", "#ff6aa8", W * 0.8, H * 0.8, 70)] },
+        S("sparkle", "#f6d98f", W * 0.2, H * 0.2, 100), S("sparkle", "#ff6aa8", W * 0.8, H * 0.8, 70)] },
       blank: { label: "Blank", bg: "navy", elements: () => [] }
     }
   });

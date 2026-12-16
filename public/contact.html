@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Contact &amp; Project Request | Sel-Z-Tech</title>
   <meta name="description" content="Contact Sel-Z-Tech and request a quote for websites, software, cybersecurity, design, AI integration or IT support.">
-  <meta name="theme-color" content="#1f0610">
+  <meta name="theme-color" content="#fcf4ec">
+  <meta name="color-scheme" content="light">
+  <script>document.documentElement.dataset.theme="light";</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sel-Z-Tech">
   <meta property="og:title" content="Start a Project with Sel-Z-Tech">
@@ -17,7 +19,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&family=Michroma&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script type="importmap">{ "imports": { "three": "/js/vendor/three/build/three.module.js", "three/addons/": "/js/vendor/three/examples/jsm/" } }</script>
   <script type="module" src="/js/main.js"></script>
@@ -30,7 +32,7 @@
       <div class="wave-host" data-waves="ribbon" data-density=".8" aria-hidden="true"></div>
       <div class="container">
         <span class="eyebrow reveal">Contact us</span>
-        <h1 id="page-title" data-split>Let's talk about your idea.</h1>
+        <h1 id="page-title" data-split>Let's talk about your <span class="grad-text">idea.</span></h1>
         <p class="lead reveal">Tell us what you'd like to build. We'll review your request and get back to you with next steps.</p>
       </div>
     </section>
@@ -38,7 +40,7 @@
     <section class="section" style="padding-top:30px">
       <div class="container contact-grid">
         <aside class="reveal" aria-labelledby="ci-title">
-          <h2 id="ci-title" style="font-size:1.8rem">Get in touch</h2>
+          <h2 id="ci-title" style="font-size:1.8rem">Get in <span class="grad-text">touch</span></h2>
           <p>Prefer to reach out directly? We'd love to hear from you.</p>
           <div id="contact-methods"></div>
           <a class="btn btn-primary" id="email-btn" href="mailto:selztech5@gmail.com" style="margin-top:10px">Email us</a>
@@ -47,7 +49,7 @@
 
         <div class="card form-card reveal" id="inquiry" style="scroll-margin-top:110px">
           <div id="form-wrap">
-            <h2 style="font-size:1.9rem">Project inquiry</h2>
+            <h2 style="font-size:1.9rem">Project <span class="grad-text">inquiry</span></h2>
             <p style="font-size:.92rem">Fields marked <span class="req">*</span> are required.</p>
             <form name="project-inquiry" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate id="inquiry-form">
               <input type="hidden" name="form-name" value="project-inquiry">

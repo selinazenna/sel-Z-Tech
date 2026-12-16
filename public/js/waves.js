@@ -99,6 +99,7 @@ const VERT = /* glsl */ `
 `;
 
 const FRAG = /* glsl */ `
+  uniform float uLight;          // 1 on the light theme: normal blending, no dark fringes
   varying vec3 vColor;
   varying float vAlpha;
   void main() {
@@ -107,7 +108,8 @@ const FRAG = /* glsl */ `
     if (d > 0.5) discard;
     float a = smoothstep(0.5, 0.0, d);
     float core = pow(a, 5.0);
-    gl_FragColor = vec4(vColor * (a * 0.9 + core * 0.9), a * vAlpha);
+    vec3 col = mix(vColor * (a * 0.9 + core * 0.9), vColor * (0.82 + core * 0.35), uLight);
+    gl_FragColor = vec4(col, a * vAlpha * mix(1.0, 0.85, uLight));
   }
 `;
 
@@ -173,10 +175,9 @@ export function createWaves(host, opts = {}) {
     uLength: { value: 16 },
     uSpread: { value: 1 },
     uYOffset: { value: 0 },
-    uC1: { value: new THREE.Color(opts.c1 || "#ff5fa8") },   // pink
-    uC2: { value: new THREE.Color(opts.c2 || "#e0399b") },   // magenta
-    uC3: { value: new THREE.Color(opts.c3 || "#c0184a") },   // burgundy-red
-    uC4: { value: new THREE.Color(opts.c4 || "#ffc93c") }    // neon gold glints
+    uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() },
+    uC3: { value: new THREE.Color() }, uC4: { value: new THREE.Color() },
+    uLight: { value: 0 }
   };
 
   const mat = new THREE.ShaderMaterial({
@@ -184,6 +185,22 @@ export function createWaves(host, opts = {}) {
     defines: { [preset.define]: "" },
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
+
+  // colours follow the site theme (dark: glowing, additive / light: deeper inks, normal blending)
+  const THEMES = {
+    dark:  ["#a77bff", "#8b3dff", "#6a22d6", "#e6dcff"],   // lavender, purple, deep purple, lilac glints
+    light: ["#8a4dff", "#6d28d9", "#5b21b6", "#a78bfa"]
+  };
+  const applyTheme = () => {
+    const light = document.documentElement.dataset.theme === "light";
+    const set = THEMES[light ? "light" : "dark"];
+    [opts.c1, opts.c2, opts.c3, opts.c4].forEach((c, i) => uniforms["uC" + (i + 1)].value.set(c || set[i]));
+    uniforms.uLight.value = light ? 1 : 0;
+    mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    mat.needsUpdate = true;
+  };
+  applyTheme();
+  window.addEventListener("themechange", () => { applyTheme(); if (reducedMotion || !running) render(0); });
   const points = new THREE.Points(geo, mat);
   points.frustumCulled = false;
   scene.add(points);

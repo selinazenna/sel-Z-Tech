@@ -1,3 +1,4 @@
+import { icon3d } from "./icons3d.js";
 import { SERVICES } from "./data/services.js";
 import { PROJECTS, projectCard, bindProjectCards } from "./data/projects.js";
 import { ICONS } from "./icons.js";
@@ -5,18 +6,22 @@ import { initReveals, initTilt } from "./main.js";
 
 const svc = document.getElementById("services-preview");
 svc.innerHTML = SERVICES.map((s, i) => `
-  <a class="card lift svc-card reveal" data-tilt href="/services#${s.id}" style="--accent:${s.accent};--d:${(i % 4) * 0.08}s">
-    <span class="svc-icon">${ICONS[s.icon]}</span>
+  <a class="card svc-tile reveal" href="/services#${s.id}" style="--accent:${s.accent};--d:${(i % 4) * 0.06}s">
+    <span class="tile-icon">${icon3d(s.icon)}</span>
     <h3>${s.title}</h3>
     <p>${s.short}</p>
-    <span class="link-arrow">Learn more</span>
+    <span class="tile-go" aria-hidden="true">${ICONS.arrow}</span>
   </a>`).join("");
+
+const mark = document.getElementById("about-mark");
+if (mark) mark.innerHTML = `<img src="/assets/img/brand/sz-logo-wall@2x.webp" width="395" height="330" alt="" loading="lazy">`;
+document.querySelectorAll(".val-ic[data-icon]").forEach((el) => { el.innerHTML = icon3d(el.dataset.icon); });
 
 const fw = document.getElementById("featured-work");
 fw.innerHTML = PROJECTS.filter((p) => p.featured).slice(0, 3).map(projectCard).join("");
 bindProjectCards(fw);
 
 initReveals(document);
-initTilt(svc); initTilt(fw);
+initTilt(fw);
 
 import("./hero3d.js");

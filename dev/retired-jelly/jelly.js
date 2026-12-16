@@ -170,18 +170,19 @@ function init() {
 
   /* ----- drawing ----- */
   const drawBubbles = () => {
+    const light = document.documentElement.dataset.theme === "light";   // champagne bubbles vanish on light backgrounds
     for (const b of bubbles) {
       const a = Math.min(1, b.life * 1.4) * 0.75;
       g.beginPath();
       g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      g.strokeStyle = `rgba(255, 228, 180, ${a})`;
+      g.strokeStyle = light ? `rgba(90, 60, 220, ${a * 0.8})` : `rgba(200, 215, 255, ${a})`;
       g.lineWidth = 0.9;
       g.stroke();
-      g.fillStyle = `rgba(255, 201, 60, ${a * 0.10})`;
+      g.fillStyle = light ? `rgba(124, 92, 255, ${a * 0.10})` : `rgba(91, 140, 255, ${a * 0.12})`;
       g.fill();
       g.beginPath();
       g.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.28, 0, Math.PI * 2);
-      g.fillStyle = `rgba(255, 255, 255, ${a * 0.85})`;
+      g.fillStyle = light ? `rgba(255, 255, 255, ${a})` : `rgba(255, 255, 255, ${a * 0.85})`;
       g.fill();
     }
   };
@@ -198,8 +199,8 @@ function init() {
         g.lineTo(pts[i].x, pts[i].y);
         g.lineWidth = (tn.oral ? 3.4 : 1.4) * S * (1 - k * 0.7);
         g.strokeStyle = tn.oral
-          ? `rgba(255, ${110 - k * 60}, ${170 - k * 60}, ${a})`
-          : `rgba(255, ${210 - k * 90}, ${90 + k * 80}, ${a * 0.85})`;
+          ? `rgba(${120 - k * 40}, ${90 - k * 30}, 255, ${a})`
+          : `rgba(${150 - k * 60}, ${180 - k * 80}, 255, ${a * 0.85})`;
         g.stroke();
       }
     }
@@ -216,9 +217,9 @@ function init() {
 
     // outer glow
     const glow = g.createRadialGradient(0, -h * 0.4, 2, 0, -h * 0.4, w * 1.4);
-    glow.addColorStop(0, `rgba(255, 201, 60, ${0.30 + j.happy * 0.25})`);
-    glow.addColorStop(0.5, "rgba(255, 106, 168, 0.14)");
-    glow.addColorStop(1, "rgba(128, 0, 32, 0)");
+    glow.addColorStop(0, `rgba(91, 140, 255, ${0.30 + j.happy * 0.25})`);
+    glow.addColorStop(0.5, "rgba(124, 92, 255, 0.14)");
+    glow.addColorStop(1, "rgba(40, 20, 120, 0)");
     g.fillStyle = glow;
     g.beginPath(); g.arc(0, -h * 0.4, w * 1.4, 0, Math.PI * 2); g.fill();
 
@@ -235,16 +236,16 @@ function init() {
       g.closePath();
     };
     const body = g.createLinearGradient(0, -h, 0, 2);
-    body.addColorStop(0, "rgba(255, 214, 70, 0.95)");     // neon gold top
-    body.addColorStop(0.35, "rgba(255, 120, 175, 0.88)"); // pink
-    body.addColorStop(0.8, "rgba(176, 20, 70, 0.8)");
-    body.addColorStop(1, "rgba(247, 231, 206, 0.9)");    // champagne rim
+    body.addColorStop(0, "rgba(160, 200, 255, 0.95)");    // icy blue top
+    body.addColorStop(0.35, "rgba(130, 100, 255, 0.88)"); // violet
+    body.addColorStop(0.8, "rgba(60, 40, 190, 0.8)");
+    body.addColorStop(1, "rgba(225, 230, 250, 0.9)");    // chrome rim
     bell();
     g.fillStyle = body;
     g.fill();
     g.lineWidth = 1.3 * S;
-    g.strokeStyle = "rgba(255, 226, 122, 0.95)";
-    g.shadowColor = "rgba(255, 201, 60, 0.9)";
+    g.strokeStyle = "rgba(190, 210, 255, 0.95)";
+    g.shadowColor = "rgba(91, 140, 255, 0.9)";
     g.shadowBlur = 10;
     g.stroke();
     g.shadowBlur = 0;
@@ -254,15 +255,15 @@ function init() {
     g.ellipse(-w * 0.17, -h * 0.68, w * 0.14, h * 0.1, -0.5, 0, Math.PI * 2);
     g.fillStyle = "rgba(255, 255, 255, 0.55)";
     g.fill();
-    g.fillStyle = "rgba(255, 230, 170, 0.8)";
+    g.fillStyle = "rgba(220, 230, 255, 0.8)";
     for (const [sx, sy] of [[0.12, -0.55], [0.24, -0.35], [-0.05, -0.32], [0.02, -0.75]]) {
       g.beginPath(); g.arc(sx * w, sy * h, 0.9 * S, 0, Math.PI * 2); g.fill();
     }
 
     // little sleepy-happy face
     const blink = (t % 4.2) < 0.13;
-    g.strokeStyle = "rgba(80, 6, 28, 0.9)";
-    g.fillStyle = "rgba(80, 6, 28, 0.9)";
+    g.strokeStyle = "rgba(20, 16, 70, 0.9)";
+    g.fillStyle = "rgba(20, 16, 70, 0.9)";
     g.lineWidth = 1.1 * S;
     for (const ex of [-0.17, 0.17]) {
       g.beginPath();
@@ -272,7 +273,7 @@ function init() {
     g.beginPath();
     g.arc(0, -h * 0.25, 2 * S, Math.PI * 0.15, Math.PI * 0.85);
     g.stroke();
-    g.fillStyle = "rgba(255, 120, 170, 0.45)";
+    g.fillStyle = "rgba(150, 120, 255, 0.45)";
     for (const cx of [-0.3, 0.3]) { g.beginPath(); g.arc(cx * w, -h * 0.24, 2.2 * S, 0, Math.PI * 2); g.fill(); }
 
     g.restore();

@@ -35,14 +35,14 @@ const metal = (color) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, r
 const PRODUCTS = {
   mug: {
     title: "Mug", W: 1640, H: 600, along: false, transparent: false,
-    colorLabel: "Mug colour", colors: ["#ffffff", "#f7f1e6", "#fde2ea", "#f2a9bb", "#ffc93c", "#c27a4f", "#9fb4e0", "#641a35", "#1f0610", "#1b1b2b"], color: "#ffffff",
+    colorLabel: "Mug colour", colors: ["#ffffff", "#f7f1e6", "#fde2ea", "#f2a9bb", "#e3b45a", "#c27a4f", "#9fb4e0", "#173a70", "#01112d", "#1b1b2b"], color: "#ffffff",
     home: [0.9, 1.4, 6.5], minD: 4, maxD: 10, shadowY: -1.16, shadowSize: 3.6,
     guide: { from: 0.70, to: 0.80, label: "HANDLE" },
     wrapLabel: "← back · <b>front</b> · handle →",
     textDefaults: { font: "Pacifico", color: "#d9479d", size: 90 }, stickerDefaults: { size: 150 },
     seed: (W, H) => [
       { type: "text", text: "Good Vibes", x: W / 2, y: H * 0.42, size: 104, font: "Pacifico", color: "#d9479d", weight: 400 },
-      { type: "sticker", key: "sparkle", color: "#ffc93c", x: W / 2 - 290, y: H * 0.24, size: 80 },
+      { type: "sticker", key: "sparkle", color: "#e3b45a", x: W / 2 - 290, y: H * 0.24, size: 80 },
       { type: "sticker", key: "heart", color: "#ff6aa8", x: W / 2 + 250, y: H * 0.72, size: 64, rot: 0.3 },
       { type: "text", text: "& great coffee", x: W / 2, y: H * 0.7, size: 58, font: "Bodoni Moda", color: "#6a4533", italic: true, weight: 500 }
     ],
@@ -63,15 +63,15 @@ const PRODUCTS = {
 
   bottle: {
     title: "Water bottle", W: 1500, H: 600, along: false, transparent: true,
-    colorLabel: "Lid colour", colors: ["#1f0610", "#ff6aa8", "#ffc93c", "#c27a4f", "#ffffff", "#1b1b2b", "#9fb4e0", "#4f8a5b"], color: "#1f0610",
+    colorLabel: "Lid colour", colors: ["#01112d", "#ff6aa8", "#e3b45a", "#c27a4f", "#ffffff", "#1b1b2b", "#9fb4e0", "#4f8a5b"], color: "#01112d",
     tints: { Clear: "#ffffff", Pink: "#ffd1e3", Blue: "#d6e6ff", Smoke: "#c9c9d2" }, tint: "Clear",
     home: [0, 1.1, 8.2], minD: 5, maxD: 12, shadowY: -2.01, shadowSize: 3.2,
     guide: null, wrapLabel: "Print area wraps around the bottle · <b>front</b> in the middle",
     textDefaults: { font: "Bebas Neue", color: "#d9479d", size: 110 }, stickerDefaults: { size: 140 },
     seed: (W, H) => [
       { type: "text", text: "STAY HYDRATED", x: W / 2, y: H * 0.38, size: 92, font: "Bebas Neue", color: "#d9479d", weight: 400 },
-      { type: "text", text: "drink up, buttercup", x: W / 2, y: H * 0.62, size: 64, font: "Great Vibes", color: "#ffc93c", weight: 400 },
-      { type: "sticker", key: "sparkle", color: "#ffc93c", x: W / 2 + 280, y: H * 0.22, size: 70 }
+      { type: "text", text: "drink up, buttercup", x: W / 2, y: H * 0.62, size: 64, font: "Great Vibes", color: "#e3b45a", weight: 400 },
+      { type: "sticker", key: "sparkle", color: "#e3b45a", x: W / 2 + 280, y: H * 0.22, size: 70 }
     ],
     build(group, texture, state) {
       const R = 0.78, H = 3.4, yB = -2.0;
@@ -93,12 +93,12 @@ const PRODUCTS = {
 
   pen: {
     title: "Pen", W: 1600, H: 420, along: true, transparent: false,
-    colorLabel: "Barrel colour", colors: ["#ffffff", "#1f0610", "#1b1b2b", "#ff6aa8", "#ffc93c", "#c27a4f", "#9fb4e0", "#f2a9bb"], color: "#1f0610",
+    colorLabel: "Barrel colour", colors: ["#ffffff", "#01112d", "#1b1b2b", "#ff6aa8", "#e3b45a", "#c27a4f", "#9fb4e0", "#f2a9bb"], color: "#01112d",
     home: [0, 1.1, 6.8], minD: 2.4, maxD: 8, shadowY: -0.62, shadowSize: 6,
     guide: null, wrapLabel: "Pen barrel · the middle band faces the front",
-    textDefaults: { font: "Jost", color: "#ffe27a", size: 120 }, stickerDefaults: { size: 140 },
+    textDefaults: { font: "Jost", color: "#f6d98f", size: 120 }, stickerDefaults: { size: 140 },
     seed: (W, H) => [
-      { type: "text", text: "SEL-Z-TECH", x: W / 2, y: H / 2, size: 120, font: "Bodoni Moda", color: "#ffe27a", weight: 700 },
+      { type: "text", text: "SEL-Z-TECH", x: W / 2, y: H / 2, size: 120, font: "Bodoni Moda", color: "#f6d98f", weight: 700 },
       { type: "sticker", key: "sparkle", color: "#ff6aa8", x: W / 2 - 520, y: H / 2, size: 90 }
     ],
     build(group, texture, state) {
@@ -161,18 +161,18 @@ export function initProduct3D(root, kind) {
     background: (g, W, H) => {
       if (P.transparent) {
         if (texturePass) return;                       // keep the print transparent on clear plastic
-        g.fillStyle = "#f7f1e6"; g.fillRect(0, 0, W, H); // editor backdrop = "clear"
-        g.fillStyle = "rgba(31,6,16,.05)"; for (let x = 0; x < W; x += 40) for (let y = (x / 40) % 2 ? 0 : 40; y < H; y += 80) g.fillRect(x, y, 40, 40);
+        g.fillStyle = "#e9eef6"; g.fillRect(0, 0, W, H); // editor backdrop = "clear"
+        g.fillStyle = "rgba(1,17,45,.05)"; for (let x = 0; x < W; x += 40) for (let y = (x / 40) % 2 ? 0 : 40; y < H; y += 80) g.fillRect(x, y, 40, 40);
       } else { g.fillStyle = kind === "mug" ? state.color : state.color; g.fillRect(0, 0, W, H); }
     },
     guides: (g, W, H, k) => {
       g.save();
-      if (P.guide) { g.fillStyle = "rgba(31,6,16,.07)"; g.fillRect(W * P.guide.from, 0, W * (P.guide.to - P.guide.from), H); }
+      if (P.guide) { g.fillStyle = "rgba(1,17,45,.07)"; g.fillRect(W * P.guide.from, 0, W * (P.guide.to - P.guide.from), H); }
       g.strokeStyle = "rgba(255,106,168,.4)"; g.setLineDash([8 * k, 8 * k]); g.lineWidth = 1.5 * k;
       g.beginPath();
       if (P.along) { g.moveTo(0, H / 2); g.lineTo(W, H / 2); } else { g.moveTo(W / 2, 0); g.lineTo(W / 2, H); }
       g.stroke(); g.setLineDash([]);
-      g.fillStyle = "rgba(31,6,16,.4)"; g.font = `600 ${12 * k}px Jost, sans-serif`; g.textAlign = "center";
+      g.fillStyle = "rgba(1,17,45,.4)"; g.font = `600 ${12 * k}px Jost, sans-serif`; g.textAlign = "center";
       if (P.guide) g.fillText(P.guide.label, W * (P.guide.from + P.guide.to) / 2, 18 * k);
       g.fillText("FRONT", P.along ? 40 * k : W / 2, P.along ? H / 2 - 6 * k : H - 10 * k);
       g.restore();

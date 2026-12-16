@@ -12,7 +12,7 @@ export const STICKERS = {
   sparkle:   { label: "Sparkle", svg: (c) => `<path d="M50 4c4 26 20 42 46 46-26 4-42 20-46 46-4-26-20-42-46-46 26-4 42-20 46-46z" fill="${c}"/>` },
   heart:     { label: "Heart", svg: (c) => `<path d="M50 88S8 62 8 34a21 21 0 0 1 42-6 21 21 0 0 1 42 6c0 28-42 54-42 54z" fill="${c}"/>` },
   hearts:    { label: "Two hearts", svg: (c) => `<path d="M38 78S8 58 8 37a15 15 0 0 1 30-4 15 15 0 0 1 30 4c0 21-30 41-30 41z" fill="${c}"/><path d="M70 58S52 46 52 33a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 25-18 25z" fill="${c}" opacity=".6"/>` },
-  flower:    { label: "Flower", svg: (c) => `${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="26" rx="15" ry="22" fill="${c}" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="13" fill="#ffe27a"/>` },
+  flower:    { label: "Flower", svg: (c) => `${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="26" rx="15" ry="22" fill="${c}" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="13" fill="#f6d98f"/>` },
   daisy:     { label: "Daisy", svg: (c) => `${Array.from({length:12},(_, i)=>`<ellipse cx="50" cy="22" rx="7" ry="20" fill="#fff" stroke="${c}" stroke-width="2" transform="rotate(${i*30} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="12" fill="${c}"/>` },
   tulip:     { label: "Tulip", svg: (c) => `<path d="M50 92V52" stroke="#4f8a5b" stroke-width="5"/><path d="M50 70c-14-2-22-10-24-20 10 2 20 8 24 20z" fill="#4f8a5b"/><path d="M30 18c8 6 12 10 20 22 8-12 12-16 20-22 4 18 0 34-20 38-20-4-24-20-20-38z" fill="${c}"/>` },
   leaf:      { label: "Leaf", svg: (c) => `<path d="M14 86C14 40 40 14 88 12c0 50-26 76-74 74z" fill="${c}"/><path d="M14 86 70 30" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>` },
@@ -39,7 +39,7 @@ export const STICKERS = {
   cloud:     { label: "Cloud", svg: (c) => `<path d="M28 78a20 20 0 0 1-2-40 26 26 0 0 1 50-4 22 22 0 0 1-2 44z" fill="${c}"/>` },
   crown:     { label: "Crown", svg: (c) => `<path d="M10 30l20 20 20-32 20 32 20-20-8 52H18z" fill="${c}"/>` },
   gift:      { label: "Gift", svg: (c) => `<rect x="12" y="38" width="76" height="52" rx="4" fill="${c}"/><rect x="8" y="28" width="84" height="14" rx="3" fill="${c}"/><rect x="45" y="28" width="10" height="62" fill="#fff" opacity=".7"/><path d="M50 28c-8-18-28-16-22-4 4 6 22 4 22 4zM50 28c8-18 28-16 22-4-4 6-22 4-22 4z" fill="none" stroke="${c}" stroke-width="5"/>` },
-  cake:      { label: "Cake", svg: (c) => `<rect x="14" y="50" width="72" height="38" rx="6" fill="${c}"/><path d="M14 62c12 8 24-8 36 0s24-8 36 0" stroke="#fff" stroke-width="5" fill="none"/><rect x="47" y="28" width="6" height="22" fill="#ffe27a"/><path d="M50 12c6 8 6 12 0 16-6-4-6-8 0-16z" fill="#ff9a55"/>` },
+  cake:      { label: "Cake", svg: (c) => `<rect x="14" y="50" width="72" height="38" rx="6" fill="${c}"/><path d="M14 62c12 8 24-8 36 0s24-8 36 0" stroke="#fff" stroke-width="5" fill="none"/><rect x="47" y="28" width="6" height="22" fill="#f6d98f"/><path d="M50 12c6 8 6 12 0 16-6-4-6-8 0-16z" fill="#ff9a55"/>` },
   balloon:   { label: "Balloon", svg: (c) => `<ellipse cx="50" cy="38" rx="28" ry="32" fill="${c}"/><path d="M46 70h8l-4 6z" fill="${c}"/><path d="M50 76c-6 8 6 12 0 20" stroke="${c}" stroke-width="2" fill="none"/>` },
   coffee:    { label: "Coffee", svg: (c) => `<path d="M16 38h56v26a20 20 0 0 1-20 20H36a20 20 0 0 1-20-20z" fill="${c}"/><path d="M72 44h6a12 12 0 0 1 0 24h-6" stroke="${c}" stroke-width="6" fill="none"/><path d="M34 12c-6 8 6 12 0 20M50 10c-6 8 6 12 0 20" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>` },
   dots:      { label: "Dot pattern", svg: (c) => Array.from({length:16},(_, i)=>`<circle cx="${17+(i%4)*22}" cy="${17+Math.floor(i/4)*22}" r="6" fill="${c}"/>`).join("") },
@@ -52,7 +52,7 @@ export const STICKERS = {
   zlogo:     { label: "Sel-Z-Tech Z", img: "/assets/img/logo-z.png" }
 };
 
-export const PALETTE = ["#ff6aa8", "#f2a9bb", "#d9479d", "#ffc93c", "#ffe27a", "#c27a4f", "#6a4533", "#1f0610", "#641a35", "#9fb4e0", "#4f8a5b", "#ffffff", "#1b1b2b"];
+export const PALETTE = ["#ff6aa8", "#f2a9bb", "#d9479d", "#e3b45a", "#f6d98f", "#c27a4f", "#6a4533", "#01112d", "#173a70", "#9fb4e0", "#4f8a5b", "#ffffff", "#1b1b2b"];
 
 export const FONTS = [
   { name: "Jost", css: "Jost" },
@@ -130,7 +130,7 @@ export class DesignCanvas {
     return e;
   }
   addText(props = {}) {
-    return this.add({ type: "text", text: "Your text", font: "Jost", size: Math.round(this.H * 0.09), color: "#1f0610", weight: 700, italic: false, align: "center", ...props });
+    return this.add({ type: "text", text: "Your text", font: "Jost", size: Math.round(this.H * 0.09), color: "#01112d", weight: 700, italic: false, align: "center", ...props });
   }
   addSticker(key, color, props = {}) {
     return this.add({ type: "sticker", key, color, size: Math.round(Math.min(this.W, this.H) * 0.22), ...props });
@@ -262,7 +262,7 @@ export class DesignCanvas {
       g.lineWidth = 2 * k; g.strokeStyle = "#fff"; g.stroke();
       g.fillStyle = "#fff"; g.font = `700 ${13 * k}px Jost, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(glyph, p.x, p.y + k);
     };
-    dot(H.resize, "#ffc93c", "⤡"); dot(H.rotate, "#d9479d", "↻"); dot(H.del, "#1b1b2b", "×");
+    dot(H.resize, "#e3b45a", "⤡"); dot(H.rotate, "#d9479d", "↻"); dot(H.del, "#1b1b2b", "×");
   }
   draw() {
     if (!this.viewScale) return;

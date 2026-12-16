@@ -26,12 +26,18 @@ import("./backend.js").then(async ({ api, startBackend }) => {
   const extra = (await api.listProjects()).map(fromBackend);
   if (!extra.length) return;
   list = [...extra.filter((p) => p.featured), ...extra.filter((p) => !p.featured), ...PROJECTS];
-  render(); initReveals(grid); initTilt(grid);
+  render(); renderFilters(); initReveals(grid); initTilt(grid);
   filters.querySelector('[aria-pressed="true"]')?.click();
 }).catch((e) => console.warn("Projects from the dashboard unavailable:", e));
 
-const cats = ["All", ...CATEGORIES];
-filters.innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-filter="${c}">${c}</button>`).join("");
+// only offer filters for categories that actually have projects
+function renderFilters() {
+  const current = filters.querySelector('[aria-pressed="true"]')?.dataset.filter || "All";
+  const cats = ["All", ...CATEGORIES.filter((c) => list.some((p) => p.category === c))];
+  const sel = cats.includes(current) ? current : "All";
+  filters.innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === sel}" data-filter="${c}">${c}</button>`).join("");
+}
+renderFilters();
 
 filters.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-filter]");
