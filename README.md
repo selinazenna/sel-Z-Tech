@@ -181,7 +181,7 @@ Entries marked `concept` are **sample concepts** and are labelled that way on th
 
 ## 10. Brand & design notes
 
-- **Colours:** navy `#01112d` (the logo's exact background) dominant; pink `#f2a9bb` / `#ff6aa8` creative accents; gold `#e3b45a`; copper `#c27a4f`; brown `#6a4533` used sparingly.
+- **Colours:** burgundy dominant (deep wine `#1f0610` background, `#800020` accent); pink `#f2a9bb` / `#ff6aa8` creative accents; neon gold `#ffc93c` / `#ffe27a`; champagne `#f7e7ce` text; copper `#c27a4f` from the logo. The CSS variables are still named `--navy-*` but hold the burgundy shades. `dev/palette-tools/` has the scripts used to try light-brown and cream versions.
 - **Logo:** `assets/img/logo.png` is the original artwork with its navy background made transparent (nothing redrawn). The animation reveals the original pixels through masks: the Z "draws itself", SEL and TECH fade in, then the untouched logo stays on screen with a subtle gold shimmer. `logo-z.png` (the original Z) is used for the favicon and small marks.
 - **Particle waves:** GPU shaders with 30k particles on desktop and about 11k on mobile. They react to the cursor or touch, ripple on click or tap, drift gently when idle and reform smoothly. They pause when off-screen and render a still frame for users who prefer reduced motion.
 - **Accessibility:** skip link, keyboard-friendly navigation and tabs, visible focus rings, labelled form fields, reduced-motion support, and a native cursor that is never hidden.

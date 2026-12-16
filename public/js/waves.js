@@ -175,8 +175,8 @@ export function createWaves(host, opts = {}) {
     uYOffset: { value: 0 },
     uC1: { value: new THREE.Color(opts.c1 || "#ff5fa8") },   // pink
     uC2: { value: new THREE.Color(opts.c2 || "#e0399b") },   // magenta
-    uC3: { value: new THREE.Color(opts.c3 || "#8b5cff") },   // violet
-    uC4: { value: new THREE.Color(opts.c4 || "#ff9a55") }    // copper-orange glints
+    uC3: { value: new THREE.Color(opts.c3 || "#c0184a") },   // burgundy-red
+    uC4: { value: new THREE.Color(opts.c4 || "#ffc93c") }    // neon gold glints
   };
 
   const mat = new THREE.ShaderMaterial({

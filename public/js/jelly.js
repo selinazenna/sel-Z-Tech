@@ -174,10 +174,10 @@ function init() {
       const a = Math.min(1, b.life * 1.4) * 0.75;
       g.beginPath();
       g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      g.strokeStyle = `rgba(150, 240, 255, ${a})`;
+      g.strokeStyle = `rgba(255, 228, 180, ${a})`;
       g.lineWidth = 0.9;
       g.stroke();
-      g.fillStyle = `rgba(120, 200, 255, ${a * 0.12})`;
+      g.fillStyle = `rgba(255, 201, 60, ${a * 0.10})`;
       g.fill();
       g.beginPath();
       g.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.28, 0, Math.PI * 2);
@@ -198,8 +198,8 @@ function init() {
         g.lineTo(pts[i].x, pts[i].y);
         g.lineWidth = (tn.oral ? 3.4 : 1.4) * S * (1 - k * 0.7);
         g.strokeStyle = tn.oral
-          ? `rgba(${200 - k * 60}, ${110 + k * 40}, 255, ${a})`
-          : `rgba(${120 + k * 100}, ${220 - k * 90}, 255, ${a * 0.85})`;
+          ? `rgba(255, ${110 - k * 60}, ${170 - k * 60}, ${a})`
+          : `rgba(255, ${210 - k * 90}, ${90 + k * 80}, ${a * 0.85})`;
         g.stroke();
       }
     }
@@ -216,9 +216,9 @@ function init() {
 
     // outer glow
     const glow = g.createRadialGradient(0, -h * 0.4, 2, 0, -h * 0.4, w * 1.4);
-    glow.addColorStop(0, `rgba(120, 230, 255, ${0.32 + j.happy * 0.25})`);
-    glow.addColorStop(0.5, "rgba(170, 90, 255, 0.12)");
-    glow.addColorStop(1, "rgba(80, 0, 160, 0)");
+    glow.addColorStop(0, `rgba(255, 201, 60, ${0.30 + j.happy * 0.25})`);
+    glow.addColorStop(0.5, "rgba(255, 106, 168, 0.14)");
+    glow.addColorStop(1, "rgba(128, 0, 32, 0)");
     g.fillStyle = glow;
     g.beginPath(); g.arc(0, -h * 0.4, w * 1.4, 0, Math.PI * 2); g.fill();
 
@@ -235,16 +235,16 @@ function init() {
       g.closePath();
     };
     const body = g.createLinearGradient(0, -h, 0, 2);
-    body.addColorStop(0, "rgba(255, 190, 90, 0.95)");     // warm glowing top
-    body.addColorStop(0.35, "rgba(205, 110, 255, 0.85)"); // violet
-    body.addColorStop(0.8, "rgba(110, 120, 255, 0.75)");
-    body.addColorStop(1, "rgba(80, 240, 255, 0.9)");      // cyan rim
+    body.addColorStop(0, "rgba(255, 214, 70, 0.95)");     // neon gold top
+    body.addColorStop(0.35, "rgba(255, 120, 175, 0.88)"); // pink
+    body.addColorStop(0.8, "rgba(176, 20, 70, 0.8)");
+    body.addColorStop(1, "rgba(247, 231, 206, 0.9)");    // champagne rim
     bell();
     g.fillStyle = body;
     g.fill();
     g.lineWidth = 1.3 * S;
-    g.strokeStyle = "rgba(130, 250, 255, 0.95)";
-    g.shadowColor = "rgba(90, 240, 255, 0.9)";
+    g.strokeStyle = "rgba(255, 226, 122, 0.95)";
+    g.shadowColor = "rgba(255, 201, 60, 0.9)";
     g.shadowBlur = 10;
     g.stroke();
     g.shadowBlur = 0;
@@ -261,8 +261,8 @@ function init() {
 
     // little sleepy-happy face
     const blink = (t % 4.2) < 0.13;
-    g.strokeStyle = "rgba(60, 20, 110, 0.85)";
-    g.fillStyle = "rgba(60, 20, 110, 0.85)";
+    g.strokeStyle = "rgba(80, 6, 28, 0.9)";
+    g.fillStyle = "rgba(80, 6, 28, 0.9)";
     g.lineWidth = 1.1 * S;
     for (const ex of [-0.17, 0.17]) {
       g.beginPath();

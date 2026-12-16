@@ -2,7 +2,7 @@ import { SERVICES } from "./data/services.js";
 import { ICONS } from "./icons.js";
 import { initReveals, initTilt } from "./main.js";
 
-const GOLD = "#e3b45a", PINK = "#ff6aa8", COPPER = "#c27a4f", NAVY = "#01112d", NAVY2 = "#173a70", LIGHT = "#f6d98f";
+const GOLD = "#ffc93c", PINK = "#ff6aa8", COPPER = "#c27a4f", NAVY = "#1f0610", NAVY2 = "#641a35", LIGHT = "#ffe27a";
 
 /* An individual illustrated identity for each service (same brand palette). */
 const VISUALS = {

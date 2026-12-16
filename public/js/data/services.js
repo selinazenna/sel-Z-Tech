@@ -8,7 +8,7 @@ export const SERVICES = [
     applications: ["Launching a new business online", "Selling products to customers", "Showcasing creative work", "Refreshing an outdated website", "Campaign and event pages"]
   },
   {
-    id: "software-development", title: "Software & Application Development", icon: "code", accent: "#e3b45a",
+    id: "software-development", title: "Software & Application Development", icon: "code", accent: "#ffc93c",
     short: "Custom software, web and mobile apps built around the way you work.",
     description: "From internal tools to customer-facing apps, we build reliable software that solves real problems and grows with your organisation.",
     includes: ["Custom software", "Web applications", "Mobile applications", "Business management systems", "Digital tools", "Dashboards and reporting systems"],
@@ -30,7 +30,7 @@ export const SERVICES = [
     applications: ["Planning a new app before development", "Improving an existing product", "Testing ideas with real users", "Design hand-off to developers"]
   },
   {
-    id: "graphic-design", title: "Graphic Design & Branding", icon: "pen", accent: "#f6d98f",
+    id: "graphic-design", title: "Graphic Design & Branding", icon: "pen", accent: "#ffe27a",
     short: "Memorable brand identities and marketing designs with personality.",
     description: "We craft visual identities and marketing materials that make your brand recognisable, consistent and unmistakably yours — on screen and in print.",
     includes: ["Logo design", "Posters", "Flyers", "Brochures", "Business cards", "Social media graphics", "Brand identity development", "Digital marketing designs"],
@@ -51,7 +51,7 @@ export const SERVICES = [
     applications: ["Answering common customer questions", "Summarising and drafting documents", "Automating routine admin", "Smarter search and recommendations"]
   },
   {
-    id: "it-support", title: "IT Support & Technical Services", icon: "wrench", accent: "#9fb4e0",
+    id: "it-support", title: "IT Support & Technical Services", icon: "wrench", accent: "#e9cfa8",
     short: "Friendly, reliable help with computers, software and systems.",
     description: "Dependable technical help when you need it — troubleshooting, setup and maintenance so your technology simply works.",
     includes: ["Technical troubleshooting", "Software installation", "Computer assistance", "System maintenance", "General IT consultations"],

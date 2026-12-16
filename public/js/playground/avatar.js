@@ -5,14 +5,14 @@ import { ICONS } from "../icons.js";
 import { toast } from "../main.js";
 
 const OPTS = {
-  bg: { sunrise: ["#fde2ea", "#f7c6b4"], navy: ["#173a70", "#01112d"], gold: ["#f6d98f", "#e3b45a"], magenta: ["#ff6aa8", "#d9479d"], mint: ["#e6eee2", "#a9c9a4"], dusk: ["#9fb4e0", "#d9479d"] },
+  bg: { sunrise: ["#fde2ea", "#f7c6b4"], navy: ["#641a35", "#1f0610"], gold: ["#ffe27a", "#ffc93c"], magenta: ["#ff6aa8", "#d9479d"], mint: ["#e6eee2", "#a9c9a4"], dusk: ["#9fb4e0", "#d9479d"] },
   skin: ["#ffe0cc", "#f6c9a4", "#e0a77f", "#c68658", "#9a6440", "#6b432b"],
   hair: ["none", "short", "curly", "long", "bun", "locs", "ponytail", "buzz"],
   hairColor: ["#1b1b2b", "#4a2f22", "#8a5a3c", "#c9873f", "#e8c27a", "#c2c2c8", "#d9479d", "#7e5bd6"],
   eyes: ["round", "happy", "wink", "lashes"],
   mouth: ["smile", "grin", "calm", "wow"],
   outfit: ["tee", "hoodie", "blazer", "turtleneck", "vneck"],
-  outfitColor: ["#ff6aa8", "#e3b45a", "#c27a4f", "#01112d", "#173a70", "#ffffff", "#4f8a5b", "#1b1b2b"],
+  outfitColor: ["#ff6aa8", "#ffc93c", "#c27a4f", "#1f0610", "#641a35", "#ffffff", "#4f8a5b", "#1b1b2b"],
   acc: ["glasses", "sunglasses", "earrings", "headphones", "beanie", "necklace"]
 };
 const DEFAULT = { bg: "navy", skin: "#c68658", hair: "curly", hairColor: "#1b1b2b", eyes: "round", mouth: "smile", outfit: "blazer", outfitColor: "#ff6aa8", acc: ["earrings"] };
@@ -70,7 +70,7 @@ function outfit(s) {
   const base = `<path d="M82 400c4-74 50-112 118-112s114 38 118 112z" fill="${c}"/>`;
   switch (s.outfit) {
     case "hoodie": return `${base}<path d="M150 292c10 36 90 36 100 0 18 6 26 18 26 18-20 40-132 40-152 0 0 0 8-12 26-18z" fill="${dk}"/><path d="M188 318v40M212 318v40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
-    case "blazer": return `${base}<path d="M172 290h56l-28 70z" fill="#fff"/><path d="M200 360l-30-72-26 8 26 104zM200 360l30-72 26 8-26 104z" fill="${dk}"/><circle cx="200" cy="378" r="4" fill="#e3b45a"/>`;
+    case "blazer": return `${base}<path d="M172 290h56l-28 70z" fill="#fff"/><path d="M200 360l-30-72-26 8 26 104zM200 360l30-72 26 8-26 104z" fill="${dk}"/><circle cx="200" cy="378" r="4" fill="#ffc93c"/>`;
     case "turtleneck": return `${base}<rect x="170" y="262" width="60" height="38" rx="14" fill="${dk}"/>`;
     case "vneck": return `${base}<path d="M172 289l28 44 28-44z" fill="${skin}"/>`;
     default: return `${base}<path d="M172 289q28 26 56 0z" fill="${skin}"/>`;
@@ -82,10 +82,10 @@ function accessories(s, layer) {
   if (layer === "front") {
     if (a.has("glasses")) out.push(`<g fill="none" stroke="#1b1b2b" stroke-width="4"><circle cx="172" cy="182" r="20"/><circle cx="228" cy="182" r="20"/><path d="M192 182q8-6 16 0M152 178l-22-6M248 178l22-6"/></g>`);
     if (a.has("sunglasses")) out.push(`<g><path d="M146 170h50v14a20 20 0 0 1-40 4zM204 170h50l-6 18a20 20 0 0 1-40-4z" fill="#1b1b2b"/><path d="M196 174h8M146 172l-18-4M254 172l18-4" stroke="#1b1b2b" stroke-width="4"/><path d="M156 176l12 0" stroke="#fff" stroke-width="3" opacity=".5"/></g>`);
-    if (a.has("earrings")) out.push(`<circle cx="128" cy="210" r="6" fill="#e3b45a"/><circle cx="272" cy="210" r="6" fill="#e3b45a"/>`);
-    if (a.has("necklace")) out.push(`<path d="M174 290q26 30 52 0" stroke="#e3b45a" stroke-width="3" fill="none"/><path d="M200 306l7 9-7 9-7-9z" fill="#ff6aa8"/>`);
-    if (a.has("beanie")) out.push(`<path d="M120 150c0-60 36-84 80-84s80 24 80 84z" fill="#d9479d"/><rect x="114" y="136" width="172" height="28" rx="14" fill="${shade("#d9479d", -0.12)}"/><circle cx="200" cy="62" r="16" fill="#f6d98f"/>`);
-    if (a.has("headphones")) out.push(`<path d="M120 186c-6-80 36-112 80-112s86 32 80 112" stroke="#1b1b2b" stroke-width="10" fill="none"/><rect x="104" y="160" width="30" height="54" rx="14" fill="#e3b45a"/><rect x="266" y="160" width="30" height="54" rx="14" fill="#e3b45a"/>`);
+    if (a.has("earrings")) out.push(`<circle cx="128" cy="210" r="6" fill="#ffc93c"/><circle cx="272" cy="210" r="6" fill="#ffc93c"/>`);
+    if (a.has("necklace")) out.push(`<path d="M174 290q26 30 52 0" stroke="#ffc93c" stroke-width="3" fill="none"/><path d="M200 306l7 9-7 9-7-9z" fill="#ff6aa8"/>`);
+    if (a.has("beanie")) out.push(`<path d="M120 150c0-60 36-84 80-84s80 24 80 84z" fill="#d9479d"/><rect x="114" y="136" width="172" height="28" rx="14" fill="${shade("#d9479d", -0.12)}"/><circle cx="200" cy="62" r="16" fill="#ffe27a"/>`);
+    if (a.has("headphones")) out.push(`<path d="M120 186c-6-80 36-112 80-112s86 32 80 112" stroke="#1b1b2b" stroke-width="10" fill="none"/><rect x="104" y="160" width="30" height="54" rx="14" fill="#ffc93c"/><rect x="266" y="160" width="30" height="54" rx="14" fill="#ffc93c"/>`);
   }
   return out.join("");
 }

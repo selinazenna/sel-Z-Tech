@@ -105,9 +105,9 @@ select(initial, false);
 function initParticleSketch() {
   const c = document.getElementById("particle-sketch");
   const g = c.getContext("2d");
-  const cols = ["#ff6aa8", "#f2a9bb", "#e3b45a", "#dd9a6f", "#d9479d"];
+  const cols = ["#ff6aa8", "#f2a9bb", "#ffc93c", "#dd9a6f", "#d9479d"];
   let parts = [], drawing = false, hue = 0, running = false, last = null;
-  const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#04102a"; g.fillRect(0, 0, c.clientWidth, c.clientHeight); };
+  const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#1a050e"; g.fillRect(0, 0, c.clientWidth, c.clientHeight); };
   fit(); new ResizeObserver(fit).observe(c);
   const pt = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const spawn = (x, y, n = 6) => { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.6 - 0.3, life: 1, r: Math.random() * 3 + 1.2, col: cols[(hue + i) % cols.length] }); hue++; if (!running) { running = true; requestAnimationFrame(step); } };
@@ -123,7 +123,7 @@ function initParticleSketch() {
   document.getElementById("ps-clear").addEventListener("click", () => { parts = []; fit(); });
   function step() {
     g.globalCompositeOperation = "source-over";
-    g.fillStyle = "rgba(4,16,42,0.06)"; g.fillRect(0, 0, c.clientWidth, c.clientHeight);
+    g.fillStyle = "rgba(31,6,16,0.06)"; g.fillRect(0, 0, c.clientWidth, c.clientHeight);
     g.globalCompositeOperation = "lighter";
     parts.forEach((p) => {
       p.x += p.vx; p.y += p.vy; p.vy += 0.01; p.life -= prefersReducedMotion ? 0.05 : 0.012;

@@ -5,7 +5,7 @@ import { ICONS } from "../icons.js";
 import { toast } from "../main.js";
 
 const W = 1200, H = 1400;
-const COLORS = ["#ffffff", "#f7f1e6", "#fde2ea", "#ff6aa8", "#e3b45a", "#c27a4f", "#9fb4e0", "#4f8a5b", "#173a70", "#01112d", "#1b1b2b"];
+const COLORS = ["#ffffff", "#f7f1e6", "#fde2ea", "#ff6aa8", "#ffc93c", "#c27a4f", "#9fb4e0", "#4f8a5b", "#641a35", "#1f0610", "#1b1b2b"];
 const AREAS = {
   standard: { label: "Standard", x: 400, y: 380, w: 400, h: 500 },
   large: { label: "Large", x: 360, y: 350, w: 480, h: 640 },
@@ -36,18 +36,18 @@ const luminance = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299
 const SEEDS = {
   dark: () => [
     { type: "text", text: "DREAM BIG", x: 600, y: 520, size: 130, font: "Bebas Neue", color: "#ff6aa8", weight: 400 },
-    { type: "sticker", key: "sparkle", color: "#e3b45a", x: 600, y: 680, size: 150 },
-    { type: "text", text: "build bold things", x: 600, y: 820, size: 54, font: "Great Vibes", color: "#f6d98f", weight: 400 }
+    { type: "sticker", key: "sparkle", color: "#ffc93c", x: 600, y: 680, size: 150 },
+    { type: "text", text: "build bold things", x: 600, y: 820, size: 54, font: "Great Vibes", color: "#ffe27a", weight: 400 }
   ],
   light: () => [
     { type: "text", text: "DREAM BIG", x: 600, y: 520, size: 130, font: "Bebas Neue", color: "#d9479d", weight: 400 },
-    { type: "sticker", key: "sparkle", color: "#e3b45a", x: 600, y: 680, size: 150 },
-    { type: "text", text: "build bold things", x: 600, y: 820, size: 54, font: "Great Vibes", color: "#01112d", weight: 400 }
+    { type: "sticker", key: "sparkle", color: "#ffc93c", x: 600, y: 680, size: 150 },
+    { type: "text", text: "build bold things", x: 600, y: 820, size: 54, font: "Great Vibes", color: "#1f0610", weight: 400 }
   ]
 };
 
 export function initTshirt(root) {
-  const state = { color: "#01112d", area: "standard" };
+  const state = { color: "#1f0610", area: "standard" };
   root.innerHTML = `
     <div class="studio">
       <div class="tools" id="ts-tools">
@@ -82,7 +82,7 @@ export function initTshirt(root) {
       const bg = g.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, "#f6f3f8"); bg.addColorStop(1, "#e7e2ec");
       g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      g.save(); g.shadowColor = "rgba(1,17,45,.22)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
+      g.save(); g.shadowColor = "rgba(31,6,16,.22)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
       g.fillStyle = state.color; g.fill(SHIRT); g.restore();
     },
     clip: (g) => { const a = area(); g.beginPath(); g.rect(a.x, a.y, a.w, a.h); g.clip(); },
@@ -102,7 +102,7 @@ export function initTshirt(root) {
     guides: (g, _W, _H, k) => {
       const a = area();
       g.save(); g.setLineDash([10 * k, 8 * k]); g.lineWidth = 2 * k;
-      g.strokeStyle = luminance(state.color) < 0.5 ? "rgba(255,255,255,.55)" : "rgba(1,17,45,.4)";
+      g.strokeStyle = luminance(state.color) < 0.5 ? "rgba(255,255,255,.55)" : "rgba(31,6,16,.4)";
       g.strokeRect(a.x, a.y, a.w, a.h);
       g.setLineDash([]); g.fillStyle = g.strokeStyle; g.font = `600 ${12 * k}px Jost, sans-serif`; g.textAlign = "center";
       g.fillText("PRINT AREA", a.x + a.w / 2, a.y - 10 * k);
@@ -128,7 +128,7 @@ export function initTshirt(root) {
   root.querySelector("#ts-pick").addEventListener("input", (e) => setColor(e.target.value));
   root.querySelector("#ts-reset").addEventListener("click", () => {
     if (dc.elements.length && !confirm("Reset the T-shirt and remove your design?")) return;
-    setColor("#01112d"); setArea("standard"); dc.load(SEEDS.dark()); toast("T-shirt reset");
+    setColor("#1f0610"); setArea("standard"); dc.load(SEEDS.dark()); toast("T-shirt reset");
   });
 
   async function exportImage() {
