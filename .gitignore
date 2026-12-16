@@ -17,3 +17,7 @@ desktop.ini
 
 # Demo-video render output (large, regenerable)
 dev/_render/
+
+# Firebase local cache
+.firebase/
+firebase-debug.log

@@ -1,6 +1,6 @@
 /* =========================================================
-   Contact page — validation, submission (Netlify Forms by default,
-   or a configurable form endpoint), duplicate-submit protection.
+   Contact page — validation, submission (saved to Supabase: the
+   "inquiries" table + private "inquiries" bucket), duplicate-submit protection.
    ========================================================= */
 import { SITE } from "./config.js";
 import { SERVICES } from "./data/services.js";
@@ -107,14 +107,14 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = true; btn.classList.add("loading"); btn.querySelector(".btn-label").textContent = "Sending…";
 
   try {
-    const data = new FormData(form);
-    const endpoint = SITE.formEndpoint && SITE.formEndpoint.trim();
-    const res = await fetch(endpoint || "/", {
-      method: "POST",
-      body: data,
-      headers: endpoint ? { Accept: "application/json" } : undefined
-    });
-    if (!res.ok) throw new Error(`Status ${res.status}`);
+    const v = (n) => (form.elements[n]?.value || "").trim();
+    const { api, startBackend } = await import("./backend.js");
+    await startBackend();
+    await api.submitInquiry({
+      name: v("name"), email: v("email"), phone: v("phone") || null, budget: v("budget") || null,
+      services: v("services") || null, project_title: v("project-title"), description: v("description"),
+      preferred_contact: form.querySelector('input[name="preferred-contact"]:checked')?.value || null
+    }, $("f-file").files[0] || null);
     showSuccess();
   } catch (err) {
     console.warn("Inquiry submission failed:", err.message);

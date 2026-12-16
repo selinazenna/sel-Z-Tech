@@ -8,6 +8,8 @@ import { SITE } from "./config.js";
 
 export const LIVE = !!(SITE.supabaseUrl && SITE.supabaseAnonKey);
 export const DEMO = !LIVE;
+/** True when this page was opened from a password-reset email (read before Supabase clears the link). */
+export const RECOVERY = /(^|[#&])type=recovery(&|$)/.test(location.hash);
 
 const listeners = new Set();
 let current = { user: null, profile: null, ready: false };
@@ -19,6 +21,8 @@ export const session = () => current;
 export const isAdmin = () => current.profile?.role === "admin";
 
 const dataURLtoBlob = async (dataUrl) => (await fetch(dataUrl)).blob();
+// storage-safe file name: keep letters, digits, dot, dash, underscore
+const safeName = (n) => (n.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || "file");
 
 /* =========================================================
    Supabase implementation
@@ -60,7 +64,7 @@ function supabaseBackend() {
     },
     async signIn({ email, password }) { const s = await client(); must(await s.auth.signInWithPassword({ email, password })); },
     async signOut() { const s = await client(); await s.auth.signOut(); },
-    async resetPassword(email) { const s = await client(); must(await s.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/admin?reset=1" })); },
+    async resetPassword(email) { const s = await client(); must(await s.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/admin" })); },
     async updatePassword(password) { const s = await client(); must(await s.auth.updateUser({ password })); },
     async updateProfile({ fullName }) {
       const s = await client(); const id = uid();
@@ -107,6 +111,36 @@ function supabaseBackend() {
       const r = must(await s.from("merch_requests").select("image_path").eq("id", id).single());
       if (r.image_path) await s.storage.from("designs").remove([r.image_path]);
       must(await s.from("merch_requests").delete().eq("id", id));
+    },
+
+    /* contact-page project inquiries — no account needed. Attachment goes to inquiries/uploads/<uuid>/<name> */
+    async submitInquiry(f, file) {
+      const s = await client();
+      let attachment_path = null, attachment_name = null;
+      if (file) {
+        const rid = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+        attachment_name = file.name.slice(0, 200);
+        attachment_path = `uploads/${rid}/${safeName(file.name)}`;
+        must(await s.storage.from("inquiries").upload(attachment_path, file, { contentType: file.type || "application/octet-stream", upsert: false }));
+      }
+      must(await s.from("inquiries").insert({ ...f, attachment_path, attachment_name }));
+      return { ok: true };
+    },
+    async adminListInquiries() {
+      const s = await client();
+      const rows = must(await s.from("inquiries").select("*").order("created_at", { ascending: false }));
+      for (const r of rows) if (r.attachment_path) {
+        const { data } = await s.storage.from("inquiries").createSignedUrl(r.attachment_path, 3600, { download: r.attachment_name || true });
+        r.attachment_url = data?.signedUrl || "";
+      }
+      return rows;
+    },
+    async adminUpdateInquiry(id, status) { const s = await client(); must(await s.from("inquiries").update({ status }).eq("id", id)); },
+    async adminDeleteInquiry(id) {
+      const s = await client();
+      const r = must(await s.from("inquiries").select("attachment_path").eq("id", id).single());
+      if (r.attachment_path) await s.storage.from("inquiries").remove([r.attachment_path]);
+      must(await s.from("inquiries").delete().eq("id", id));
     },
 
     /* merch requests (legacy, account-based) */
@@ -169,7 +203,7 @@ function supabaseBackend() {
 function demoBackend() {
   const KEY = "selz-demo-db-v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const db = Object.assign({ users: [], designs: [], requests: [], announcements: [], projects: [], session: null }, load());
+  const db = Object.assign({ users: [], designs: [], requests: [], announcements: [], projects: [], inquiries: [], session: null }, load());
   const save = () => {
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch { throw new Error("Demo storage is full in this browser. Delete some saved designs, or connect Supabase for real accounts."); }
@@ -232,6 +266,13 @@ function demoBackend() {
       save(); return { ok: true };
     },
     async adminDeleteRequest(rid) { adminOnly(); db.requests = db.requests.filter((r) => r.id !== rid); save(); },
+    async submitInquiry(f, file) {
+      db.inquiries.unshift({ id: id(), ...f, attachment_name: file ? file.name : null, status: "new", created_at: now() });
+      save(); return { ok: true };
+    },
+    async adminListInquiries() { adminOnly(); return db.inquiries; },
+    async adminUpdateInquiry(iid, status) { adminOnly(); const r = db.inquiries.find((x) => x.id === iid); if (r) { r.status = status; save(); } },
+    async adminDeleteInquiry(iid) { adminOnly(); db.inquiries = db.inquiries.filter((r) => r.id !== iid); save(); },
 
     async adminListProfiles() { adminOnly(); return db.users.map(profileOf).sort((a, b) => b.created_at.localeCompare(a.created_at)); },
     async adminListDesigns() { adminOnly(); return db.designs.map(({ id, user_id, tool, title, created_at }) => ({ id, user_id, tool, title, created_at })); },

@@ -1,7 +1,7 @@
-/* Admin dashboard — merch requests, announcements, portfolio projects.
+/* Admin dashboard — project inquiries, merch requests, announcements, portfolio projects.
    Only the admin has an account. Access is enforced by the database (Supabase RLS + is_admin());
    this page only hides the UI from everyone else. */
-import { api, onAuth, startBackend } from "./backend.js";
+import { api, onAuth, startBackend, RECOVERY } from "./backend.js";
 import { renderAuthForm, demoNotice } from "./auth-ui.js";
 import { TOOL_LABEL } from "./merch-ui.js";
 import { THEMES, announcementCard } from "./announcements.js";
@@ -11,10 +11,11 @@ import { ICONS } from "./icons.js";
 
 const root = document.getElementById("admin-root");
 const params = new URLSearchParams(location.search);
+if (RECOVERY) params.set("reset", "1"); // arrived from a password-reset email
 let tab = (location.hash.slice(1) || "overview");
 const fmt = (d) => (d ? new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "—");
 const STATUS = { "new": "New", "in-review": "In review", "quoted": "Quoted", "in-production": "In production", "completed": "Completed", "cancelled": "Cancelled" };
-const TABS = { overview: "Overview", requests: "Merch requests", announcements: "Announcements", projects: "Projects" };
+const TABS = { overview: "Overview", inquiries: "Inquiries", requests: "Merch requests", announcements: "Announcements", projects: "Projects" };
 const toLocalInput = (iso) => { if (!iso) return ""; const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 const fromLocalInput = (v) => (v ? new Date(v).toISOString() : null);
 const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -55,22 +56,62 @@ function render() {
     try { await api.updatePassword(v); toast("Password updated"); params.delete("reset"); history.replaceState(null, "", "/admin#" + tab); render(); } catch (err) { toast(err.message); }
   });
   const body = root.querySelector("#tab-body");
-  const views = { overview, requests, announcements, projects };
+  const views = { overview, inquiries, requests, announcements, projects };
   (views[tab] || overview)(body).catch((err) => { body.innerHTML = `<p class="notice">${esc(err.message)}</p>`; });
 }
 
 /* ---------- Overview ---------- */
 async function overview(body) {
-  const [reqs, anns, projs] = await Promise.all([api.adminListRequests(), api.listAnnouncements({ all: true }), api.listProjects()]);
+  const [reqs, anns, projs, inqs] = await Promise.all([api.adminListRequests(), api.listAnnouncements({ all: true }), api.listProjects(), api.adminListInquiries().catch(() => [])]);
   const open = reqs.filter((r) => !["completed", "cancelled"].includes(r.status));
   body.innerHTML = `
     <div class="stat-grid">
+      <div class="stat"><strong>${inqs.filter((r) => r.status === "new").length}</strong><span>New project inquiries</span></div>
       <div class="stat"><strong>${reqs.filter((r) => r.status === "new").length}</strong><span>New merch requests</span></div>
       <div class="stat"><strong>${open.length}</strong><span>Open requests</span></div>
       <div class="stat"><strong>${anns.filter((a) => a.active).length}</strong><span>Active announcements</span></div>
       <div class="stat"><strong>${projs.length}</strong><span>Projects you've added</span></div>
     </div>
     <div class="card"><h3>Latest merch requests</h3>${reqs.slice(0, 8).map((r) => `<p style="margin:.5em 0"><strong style="color:var(--ink)">${esc(r.product)}</strong> × ${r.quantity} <span class="status-pill status-${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><br><span class="stage-hint">${esc(r.name || r.client?.full_name || "—")} · ${esc(r.email || r.client?.email || "")} · ${fmt(r.created_at)}</span></p>`).join("") || `<p class="stage-hint">No requests yet. They appear here when visitors tap “Request as merch” in the Creative Playground.</p>`}</div>`;
+}
+
+/* ---------- Project inquiries (Contact page) ---------- */
+const INQ_STATUS = { "new": "New", "replied": "Replied", "in-progress": "In progress", "won": "Won", "closed": "Closed" };
+async function inquiries(body) {
+  const list = await api.adminListInquiries();
+  if (!list.length) { body.innerHTML = `<div class="empty"><p>No inquiries yet. They'll appear here when visitors send the form on the Contact page.</p></div>`; return; }
+  body.innerHTML = `
+    <div class="row" style="justify-content:space-between;margin-bottom:14px"><p class="stage-hint" style="margin:0">${list.length} inquir${list.length === 1 ? "y" : "ies"}</p>
+      <button class="btn btn-ghost btn-sm" id="csv">${ICONS.download} Export CSV</button></div>` + list.map((r) => {
+    const subject = encodeURIComponent(`Re: ${r.project_title}`);
+    return `
+    <article class="card" data-id="${esc(r.id)}" style="margin-bottom:16px">
+      <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">${esc(r.project_title)}</h3>
+        <label class="row" style="gap:8px"><span class="stage-hint">Status</span>
+          <select class="input" data-status style="width:auto;padding:6px 10px">${Object.entries(INQ_STATUS).map(([k, l]) => `<option value="${k}" ${r.status === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      </div>
+      <p style="margin:.4em 0"><strong style="color:var(--ink)">${esc(r.name)}</strong> · <a href="mailto:${esc(r.email)}?subject=${subject}">${esc(r.email)}</a>${r.phone ? ` · <a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a>` : ""}</p>
+      <p class="stage-hint" style="margin:.3em 0">${fmt(r.created_at)}${r.services ? " · " + esc(r.services) : ""}${r.budget ? " · Budget: " + esc(r.budget) : ""}${r.preferred_contact ? " · Prefers " + esc(r.preferred_contact) : ""}</p>
+      <p style="margin:.6em 0 0;white-space:pre-wrap">${esc(r.description)}</p>
+      <div class="row" style="margin-top:10px;gap:14px">
+        ${r.attachment_url ? `<a class="link-btn" href="${esc(r.attachment_url)}" target="_blank" rel="noopener">Download attachment (${esc(r.attachment_name || "file")})</a>` : r.attachment_name ? `<span class="stage-hint">Attachment: ${esc(r.attachment_name)}</span>` : ""}
+        <button class="link-btn" data-del>Delete inquiry</button>
+      </div>
+    </article>`;
+  }).join("");
+  body.querySelectorAll("[data-status]").forEach((s) => s.addEventListener("change", async () => {
+    try { await api.adminUpdateInquiry(s.closest("[data-id]").dataset.id, s.value); toast("Status updated"); } catch (err) { toast(err.message); }
+  }));
+  body.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+    if (!confirm("Delete this inquiry and its attachment? This can't be undone.")) return;
+    try { await api.adminDeleteInquiry(b.closest("[data-id]").dataset.id); toast("Inquiry deleted"); inquiries(body); } catch (err) { toast(err.message); }
+  }));
+  body.querySelector("#csv").addEventListener("click", () => {
+    const rows = list.map((r) => [r.created_at, r.name, r.email, r.phone, r.budget, r.services, r.project_title, r.description, r.preferred_contact, r.status].map(csvCell).join(","));
+    const csv = ["Date,Name,Email,Phone,Budget,Services,Project,Description,Preferred contact,Status", ...rows].join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "sel-z-inquiries.csv"; a.click(); URL.revokeObjectURL(a.href);
+  });
 }
 
 /* ---------- Merch requests ---------- */
@@ -120,7 +161,7 @@ async function requests(body) {
 /* ---------- Announcements ---------- */
 async function announcements(body, editing = null) {
   const list = await api.listAnnouncements({ all: true });
-  const a = editing || { theme: "black-friday", active: true };
+  const a = editing || { theme: "violet", active: true };
   body.innerHTML = `
     <div class="ann-admin">
       <form class="card" id="ann-form" novalidate>
