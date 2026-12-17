@@ -179,7 +179,7 @@ function supabaseBackend() {
     async deleteAnnouncement(id) { const s = await client(); must(await s.from("announcements").delete().eq("id", id)); },
 
     /* portfolio projects */
-    async listProjects() { const s = await client(); return must(await s.from("portfolio_projects").select("*").order("created_at", { ascending: false })); },
+    async listProjects() { const s = await client(); return must(await s.from("portfolio_projects").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false })); },
     async saveProject(p, imageFile) {
       const s = await client(); const row = { ...p };
       if (imageFile) {
@@ -291,7 +291,7 @@ function demoBackend() {
     },
     async deleteAnnouncement(aid) { adminOnly(); db.announcements = db.announcements.filter((a) => a.id !== aid); save(); },
 
-    async listProjects() { return db.projects; },
+    async listProjects() { return [...db.projects].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)); },
     async saveProject(p, imageFile) {
       adminOnly(); const row = { ...p };
       if (imageFile) row.image_url = await shrink(await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(imageFile); }), 1000);

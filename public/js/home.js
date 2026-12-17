@@ -1,6 +1,6 @@
 import { icon3d } from "./icons3d.js";
 import { SERVICES } from "./data/services.js";
-import { PROJECTS, projectCard, bindProjectCards } from "./data/projects.js";
+import { projectCard, bindProjectCards, loadProjects } from "./data/projects.js";
 import { ICONS } from "./icons.js";
 import { initReveals, initTilt } from "./main.js";
 
@@ -18,8 +18,12 @@ if (mark) mark.innerHTML = `<img src="/assets/img/brand/sel-z-signature.webp" wi
 document.querySelectorAll(".val-ic[data-icon]").forEach((el) => { el.innerHTML = icon3d(el.dataset.icon); });
 
 const fw = document.getElementById("featured-work");
-fw.innerHTML = PROJECTS.filter((p) => p.featured).slice(0, 3).map(projectCard).join("");
-bindProjectCards(fw);
+loadProjects().then((all) => {
+  const picks = all.filter((p) => p.featured).slice(0, 3);
+  fw.innerHTML = picks.map(projectCard).join("");
+  bindProjectCards(fw, picks);
+  import("./main.js").then(({ initReveals, initTilt }) => { initReveals?.(fw); initTilt?.(fw); });
+});
 
 initReveals(document);
 initTilt(fw);

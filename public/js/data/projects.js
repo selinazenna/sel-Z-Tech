@@ -1,5 +1,7 @@
 /* =========================================================
-   Portfolio data.
+   Portfolio data. The live list is managed in the admin dashboard
+   (Supabase table portfolio_projects); PROJECTS below is only the
+   backup shown if the database can't be reached.
    status: "live" | "in-progress" | "concept"
    - Real projects: set status to "live" or "in-progress".
    - "concept" = clearly-labelled SAMPLE concept work (not a client
@@ -14,7 +16,7 @@ export const PROJECTS = [
   {
     id: "sel-z-tech-website", title: "Sel-Z-Tech Website", category: "Websites", status: "in-progress",
     description: "Our own interactive studio website: a purple particle spiral, our hand-signed Sel-Z logo, a creative playground and a working project-inquiry system.",
-    tech: ["HTML", "CSS", "JavaScript", "Three.js / WebGL"], link: "/", image: "/assets/work/sel-z-tech-site.webp", art: "web", featured: true
+    tech: ["HTML", "CSS", "JavaScript", "Three.js / WebGL"], link: "/", image: "/assets/work/sel-z-tech-site-v2.webp", art: "web", featured: true
   },
   {
     id: "watchtower", title: "SelZtech WatchTower", category: "Applications", status: "in-progress",
@@ -130,4 +132,28 @@ export function projectCard(p) {
       ${p.tech?.length ? `<span class="tech-list">${p.tech.join(" · ")}</span>` : ""}
     </div>
   </button>`;
+}
+
+/* ---------- Load the live list from the dashboard (falls back to PROJECTS) ---------- */
+const escH = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const safeUrl = (u) => (/^(https?:\/\/|\/|data:image\/)/i.test(u || "") ? u : "");
+// admin-entered text is escaped: it is never trusted as HTML
+export function fromBackend(p) {
+  return {
+    id: "db-" + escH(p.id), title: escH(p.title), category: CATEGORIES.includes(p.category) ? p.category : "Other Projects",
+    status: ["live", "in-progress", "concept"].includes(p.status) ? p.status : "live",
+    description: escH(p.description), tech: (p.tech || []).map(escH), link: escH(safeUrl(p.link)), image: escH(safeUrl(p.image_url)),
+    art: ART[p.art] ? p.art : "web", featured: !!p.featured
+  };
+}
+export async function loadProjects() {
+  try {
+    const { api, startBackend } = await import("../backend.js");
+    await startBackend();
+    const rows = await api.listProjects();
+    return rows.map(fromBackend);
+  } catch (e) {
+    console.warn("Projects from the dashboard unavailable, showing the built-in list:", e);
+    return PROJECTS;
+  }
 }

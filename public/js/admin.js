@@ -70,7 +70,7 @@ async function overview(body) {
       <div class="stat"><strong>${reqs.filter((r) => r.status === "new").length}</strong><span>New merch requests</span></div>
       <div class="stat"><strong>${open.length}</strong><span>Open requests</span></div>
       <div class="stat"><strong>${anns.filter((a) => a.active).length}</strong><span>Active announcements</span></div>
-      <div class="stat"><strong>${projs.length}</strong><span>Projects you've added</span></div>
+      <div class="stat"><strong>${projs.length}</strong><span>Projects on the site</span></div>
     </div>
     <div class="card"><h3>Latest merch requests</h3>${reqs.slice(0, 8).map((r) => `<p style="margin:.5em 0"><strong style="color:var(--ink)">${esc(r.product)}</strong> × ${r.quantity} <span class="status-pill status-${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><br><span class="stage-hint">${esc(r.name || r.client?.full_name || "—")} · ${esc(r.email || r.client?.email || "")} · ${fmt(r.created_at)}</span></p>`).join("") || `<p class="stage-hint">No requests yet. They appear here when visitors tap “Request as merch” in the Creative Playground.</p>`}</div>`;
 }
@@ -222,37 +222,48 @@ async function announcements(body, editing = null) {
   }));
 }
 
-/* ---------- Portfolio projects ---------- */
-async function projects(body) {
+/* ---------- Portfolio projects (everything shown on Our Work and the home page) ---------- */
+const ARTS = { web: "Website", dashboard: "Dashboard", app: "Phone app", tools: "Design tools", brand: "Branding" };
+async function projects(body, editId = null) {
   const list = await api.listProjects();
+  const ed = editId ? list.find((x) => x.id === editId) : null;
+  const opt = (v, label, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${label}</option>`;
   body.innerHTML = `
     <div class="ann-admin">
       <form class="card" id="pj-form" novalidate>
-        <h3>Add a project</h3>
-        <p class="stage-hint" style="margin-top:0">Projects appear on the Our Work page, above the built-in ones.</p>
-        <div class="field"><label for="pj-title">Project name *</label><input class="input" id="pj-title" maxlength="80" required></div>
+        <h3>${ed ? "Edit project" : "Add a project"}</h3>
+        <p class="stage-hint" style="margin-top:0">${ed ? `Changing <strong>${esc(ed.title)}</strong>. Saved changes show on the site straight away.` : "Projects show on the Our Work page; featured ones also show under Selected Projects on the home page."}</p>
+        <div class="field"><label for="pj-title">Project name *</label><input class="input" id="pj-title" maxlength="80" required value="${esc(ed?.title || "")}"></div>
         <div class="grid grid-2" style="gap:12px">
-          <div class="field"><label for="pj-cat">Category</label><select class="input" id="pj-cat">${CATEGORIES.map((c) => `<option>${c}</option>`).join("")}</select></div>
-          <div class="field"><label for="pj-status">Status</label><select class="input" id="pj-status"><option value="live">Completed</option><option value="in-progress">In progress</option><option value="concept">Sample concept</option></select></div>
+          <div class="field"><label for="pj-cat">Category</label><select class="input" id="pj-cat">${CATEGORIES.map((c) => opt(c, c, ed?.category)).join("")}</select></div>
+          <div class="field"><label for="pj-status">Status</label><select class="input" id="pj-status">${opt("live", "Completed", ed?.status)}${opt("in-progress", "In progress", ed?.status)}${opt("concept", "Sample concept", ed?.status)}</select></div>
         </div>
-        <div class="field"><label for="pj-desc">Description *</label><textarea class="input" id="pj-desc" rows="3" maxlength="500" required></textarea></div>
-        <div class="field"><label for="pj-tech">Technologies (comma separated)</label><input class="input" id="pj-tech" maxlength="200" placeholder="React, Three.js, Supabase"></div>
-        <div class="field"><label for="pj-link">Link (optional)</label><input class="input" id="pj-link" maxlength="300" placeholder="https://github.com/…"></div>
-        <div class="field"><label for="pj-img">Screenshot (optional, JPG/PNG/WebP, max 5 MB)</label><input class="input" type="file" id="pj-img" accept="image/png,image/jpeg,image/webp"></div>
-        <label class="check"><input type="checkbox" id="pj-feat"> Feature at the top</label>
-        <div class="btn-row" style="margin-top:16px"><button class="btn btn-primary btn-sm" type="submit">Add project</button></div>
+        <div class="field"><label for="pj-desc">Description *</label><textarea class="input" id="pj-desc" rows="3" maxlength="500" required>${esc(ed?.description || "")}</textarea></div>
+        <div class="field"><label for="pj-tech">Technologies (comma separated)</label><input class="input" id="pj-tech" maxlength="200" placeholder="React, Three.js, Supabase" value="${esc((ed?.tech || []).join(", "))}"></div>
+        <div class="field"><label for="pj-link">Link (optional)</label><input class="input" id="pj-link" maxlength="300" placeholder="https://github.com/…" value="${esc(ed?.link || "")}"></div>
+        <div class="field"><label for="pj-img">${ed?.image_url ? "Replace screenshot" : "Screenshot"} (optional, JPG/PNG/WebP, max 5 MB)</label><input class="input" type="file" id="pj-img" accept="image/png,image/jpeg,image/webp"></div>
+        ${ed?.image_url ? `<label class="check"><input type="checkbox" id="pj-noimg"> Remove the current screenshot (use an illustration instead)</label>` : ""}
+        <div class="grid grid-2" style="gap:12px">
+          <div class="field"><label for="pj-art">Illustration when there's no screenshot</label><select class="input" id="pj-art">${Object.entries(ARTS).map(([v, l]) => opt(v, l, ed?.art || "web")).join("")}</select></div>
+          <div class="field"><label for="pj-order">Position (lower shows first)</label><input class="input" type="number" id="pj-order" step="1" value="${ed?.sort_order ?? (list.length ? Math.max(...list.map((x) => x.sort_order || 0)) + 10 : 10)}"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="pj-feat" ${ed?.featured ? "checked" : ""}> Featured (top of Our Work and under Selected Projects on the home page)</label>
+        <div class="btn-row" style="margin-top:16px"><button class="btn btn-primary btn-sm" type="submit">${ed ? "Save changes" : "Add project"}</button>${ed ? `<button class="btn btn-ghost btn-sm" type="button" data-cancel>Cancel</button>` : ""}</div>
       </form>
       <div>
-        <p class="stage-hint" style="margin-top:0">Your added projects</p>
+        <p class="stage-hint" style="margin-top:0">All projects on the site (${list.length}), in the order they show</p>
         ${list.length ? list.map((p) => `
-          <div class="card" data-id="${esc(p.id)}" style="display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:10px">
-            ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="width:80px;height:60px;object-fit:cover;border-radius:10px">` : ""}
-            <div style="flex:1;min-width:0"><strong style="color:var(--ink)">${esc(p.title)}</strong>${p.featured ? ` <span class="badge">Featured</span>` : ""}<br><span class="stage-hint">${esc(p.category)} · ${fmt(p.created_at)}</span></div>
+          <div class="card" data-id="${esc(p.id)}" style="display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:10px${p.id === editId ? ";outline:2px solid var(--accent, #7c5cff)" : ""}">
+            ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="width:80px;height:60px;object-fit:cover;border-radius:10px">` : `<span style="width:80px;height:60px;border-radius:10px;background:linear-gradient(135deg,#ede9fe,#c4b5fd);display:grid;place-items:center;font-size:.7rem;color:#3b0764">${esc(ARTS[p.art] || "Illustration")}</span>`}
+            <div style="flex:1;min-width:0"><strong style="color:var(--ink)">${esc(p.title)}</strong>${p.featured ? ` <span class="badge">Featured</span>` : ""}<br><span class="stage-hint">${esc(p.category)} · ${{ live: "Completed", "in-progress": "In progress", concept: "Sample concept" }[p.status] || esc(p.status)}</span></div>
+            <button class="btn btn-ghost btn-sm" data-edit aria-label="Edit ${esc(p.title)}">Edit</button>
             <button class="btn btn-ghost btn-sm" data-del aria-label="Delete ${esc(p.title)}">${ICONS.trash}</button>
-          </div>`).join("") : `<p class="empty">No projects added yet.</p>`}
+          </div>`).join("") : `<p class="empty">No projects yet.</p>`}
       </div>
     </div>`;
   const f = body.querySelector("#pj-form");
+  if (ed) f.scrollIntoView({ behavior: "smooth", block: "start" });
+  f.querySelector("[data-cancel]")?.addEventListener("click", () => projects(body));
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = f.querySelector("#pj-title").value.trim(), description = f.querySelector("#pj-desc").value.trim();
@@ -261,15 +272,20 @@ async function projects(body) {
     if (link && !/^(https?:\/\/|\/)/i.test(link)) { toast("Link must start with https:// or /"); return; }
     if (file && (file.size > 5 * 1024 * 1024 || !/^image\/(png|jpeg|webp)$/.test(file.type))) { toast("Screenshot must be a JPG, PNG or WebP under 5 MB"); return; }
     const btn = f.querySelector("[type=submit]"); btn.disabled = true;
+    const row = { title, description, category: f.querySelector("#pj-cat").value, status: f.querySelector("#pj-status").value,
+      tech: f.querySelector("#pj-tech").value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), link: link || null,
+      featured: f.querySelector("#pj-feat").checked, art: f.querySelector("#pj-art").value,
+      sort_order: parseInt(f.querySelector("#pj-order").value, 10) || 0 };
+    if (ed) { row.id = ed.id; if (f.querySelector("#pj-noimg")?.checked) row.image_url = null; }
     try {
-      await api.saveProject({ title, description, category: f.querySelector("#pj-cat").value, status: f.querySelector("#pj-status").value,
-        tech: f.querySelector("#pj-tech").value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), link, featured: f.querySelector("#pj-feat").checked }, file);
-      toast("Project added to Our Work"); projects(body);
+      await api.saveProject(row, file);
+      toast(ed ? "Project updated" : "Project added to Our Work"); projects(body);
     } catch (err) { toast(err.message); btn.disabled = false; }
   });
+  body.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => projects(body, b.closest("[data-id]").dataset.id)));
   body.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
     const p = list.find((x) => x.id === b.closest("[data-id]").dataset.id);
-    if (!confirm(`Delete "${p.title}" from Our Work?`)) return;
+    if (!confirm(`Delete "${p.title}" from the site? This can't be undone.`)) return;
     try { await api.deleteProject(p.id); toast("Project deleted"); projects(body); } catch (err) { toast(err.message); }
   }));
 }
