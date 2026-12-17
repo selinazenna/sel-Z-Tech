@@ -1153,3 +1153,7 @@ body { background:
 @keyframes balloon { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -14px; rotate: 4deg; } }
 @media (prefers-reduced-motion: reduce) { .ann-confetti i, .ann-confetti b { animation: none; } }
 @media (max-width: 600px) { .ann-confetti b { width: 32px; height: 40px; } }
+
+/* About band: the monitor shows the signature, white on deep violet */
+.about-monitor { background: radial-gradient(80% 90% at 30% 20%, #7c3aed, #3b0764 70%, #1e0638); }
+.about-monitor img { inset: 14% 22%; width: 56%; height: 72%; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(196, 181, 253, .55)); }

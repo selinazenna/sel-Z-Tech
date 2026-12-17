@@ -14,7 +14,7 @@ svc.innerHTML = SERVICES.map((s, i) => `
   </a>`).join("");
 
 const mark = document.getElementById("about-mark");
-if (mark) mark.innerHTML = `<img src="/assets/img/brand/sz-logo-wall@2x.webp" width="395" height="330" alt="" loading="lazy">`;
+if (mark) mark.innerHTML = `<img src="/assets/img/brand/sel-z-signature.webp" width="1200" height="973" alt="" loading="lazy">`;
 document.querySelectorAll(".val-ic[data-icon]").forEach((el) => { el.innerHTML = icon3d(el.dataset.icon); });
 
 const fw = document.getElementById("featured-work");

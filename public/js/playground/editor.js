@@ -49,7 +49,7 @@ export const STICKERS = {
   burst:     { label: "Burst", svg: (c) => `<path d="${Array.from({length:24},(_, i)=>{const a=i*Math.PI/12, r=i%2?28:46;return `${i?"L":"M"}${(50+Math.cos(a)*r).toFixed(1)} ${(50+Math.sin(a)*r).toFixed(1)}`;}).join("")}z" fill="${c}"/>` },
   flourish:  { label: "Flourish", svg: (c) => `<path d="M6 50c20-20 30 20 44 0s24-20 44 0" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${c}"/><path d="M50 40c-4-10 4-14 0-22M50 60c4 10-4 14 0 22" stroke="${c}" stroke-width="3" fill="none"/>` },
   quote:     { label: "Quote", svg: (c) => `<path d="M14 66c0-22 10-36 28-42l3 7c-10 5-14 12-14 20h12v22H14zM56 66c0-22 10-36 28-42l3 7c-10 5-14 12-14 20h12v22H56z" fill="${c}"/>` },
-  zlogo:     { label: "Sel-Z-Tech Z", img: "/assets/img/logo-z.png" }
+  zlogo:     { label: "Sel-Z signature", img: "/assets/img/brand/sel-z-signature.png" }
 };
 
 export const PALETTE = ["#ff6aa8", "#f2a9bb", "#d9479d", "#e3b45a", "#f6d98f", "#c27a4f", "#6a4533", "#01112d", "#173a70", "#9fb4e0", "#4f8a5b", "#ffffff", "#1b1b2b"];
@@ -341,7 +341,7 @@ export class DesignCanvas {
 let logoImg;
 export function loadLogo() {
   if (logoImg) return Promise.resolve(logoImg);
-  return new Promise((res) => { const i = new Image(); i.onload = () => { logoImg = i; res(i); }; i.onerror = () => res(null); i.src = "/assets/img/logo.png"; });
+  return new Promise((res) => { const i = new Image(); i.onload = () => { logoImg = i; res(i); }; i.onerror = () => res(null); i.src = "/assets/img/brand/sel-z-signature.png"; });
 }
 
 /** Adds an elegant grey watermark band under a design canvas and returns the new canvas. */

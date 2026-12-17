@@ -13,7 +13,7 @@ export const CATEGORIES = ["Websites", "Applications", "UI/UX", "Graphic Design"
 export const PROJECTS = [
   {
     id: "sel-z-tech-website", title: "Sel-Z-Tech Website", category: "Websites", status: "in-progress",
-    description: "Our own interactive studio website: a purple particle spiral, our wall-sign logo, a creative playground and a working project-inquiry system.",
+    description: "Our own interactive studio website: a purple particle spiral, our hand-signed Sel-Z logo, a creative playground and a working project-inquiry system.",
     tech: ["HTML", "CSS", "JavaScript", "Three.js / WebGL"], link: "/", image: "/assets/work/sel-z-tech-site.webp", art: "web", featured: true
   },
   {
